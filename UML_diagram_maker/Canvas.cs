@@ -6,6 +6,7 @@ namespace UML_diagram_maker
     {
         private List<UmlClass> _classes;
         private Selection? _selection;
+        private UmlClass? _selectedClass;
 
         public Canvas()
         {

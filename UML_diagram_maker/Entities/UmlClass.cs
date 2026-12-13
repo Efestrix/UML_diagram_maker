@@ -16,6 +16,7 @@
         public int MaxWidth { get; set; }
         public int MaxHeight { get; set; }
         public static readonly Font DefaultFont = new Font("Arial", 10);
+        public bool IsSelected { get; set; }
 
         public UmlClass(int x, int y)
         {
@@ -38,13 +39,12 @@
 
         public void Select()
         {
-            this.Color = Color.Blue;
-
+            this.IsSelected = true;
         }
 
         public void Unselect()
         {
-            this.Color = Color.Red;
+            this.IsSelected = false;
         }
 
         public void Move(int x, int y)
@@ -78,6 +78,17 @@
             g.TranslateTransform(this.PositionX, this.PositionY);
             g.FillRectangle(brush, 0, 0, this.Width, this.Height);
             g.FillRectangle(Brushes.Black, this.Width - 10, this.Height - 10, 10, 10);
+
+            if (this.IsSelected)
+            {
+                using Pen pen = new Pen(Color.DodgerBlue, 3);
+                g.DrawRectangle(pen, 0, 0, this.Width, this.Height);
+            }
+            else
+            {
+                g.DrawRectangle(Pens.Black, 0, 0, this.Width, this.Height);
+            }
+
             g.DrawString(this.Name, DefaultFont, Brushes.Black, 10, 10);
             g.ResetTransform();
         }
