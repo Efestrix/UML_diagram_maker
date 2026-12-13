@@ -13,7 +13,7 @@ namespace UML_diagram_maker
 
         private void pictureBox_MouseUp(object sender, MouseEventArgs e)
         {
-            _canvas.Unselect();
+            _canvas.EndDrag();
             pictureBox.Refresh();
         }
 

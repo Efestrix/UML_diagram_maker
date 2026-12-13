@@ -1,0 +1,93 @@
+﻿using UML_diagram_maker.Models;
+
+namespace UML_diagram_maker.Rendering
+{
+    public static class UmlClassRenderer
+    {
+        private const int Padding = 4;
+
+        private static readonly Font DefaultFont = new Font("Arial", 10);
+        private static readonly Font BoldFont = new Font("Arial", 10, FontStyle.Bold);
+        private static readonly StringFormat CenterFormat = new StringFormat
+        {
+            Alignment = StringAlignment.Center,
+            Trimming = StringTrimming.EllipsisCharacter,
+            FormatFlags = StringFormatFlags.NoWrap
+        };
+
+        private static readonly StringFormat LineFormat = new StringFormat
+        {
+            Trimming = StringTrimming.EllipsisCharacter,
+            FormatFlags = StringFormatFlags.NoWrap
+        };
+
+        public static void Draw(Graphics g, UmlClass umlClass)
+        {
+            g.TranslateTransform(umlClass.PositionX, umlClass.PositionY);
+            
+            g.SetClip(new Rectangle(0, 0, umlClass.Width, umlClass.Height));
+
+            DrawBackground(g, umlClass);
+            int y = DrawHeader(g, umlClass);
+            y = DrawSection(g, umlClass.Attributes, y, umlClass.Width);
+            DrawSection(g, umlClass.Methods, y, umlClass.Width);
+
+            g.ResetClip();
+
+            DrawBorder(g, umlClass);
+            DrawResizeHandle(g, umlClass);
+
+            g.ResetTransform();
+        }
+
+        private static void DrawBackground(Graphics g, UmlClass umlClass)
+        {
+            using Brush brush = new SolidBrush(umlClass.Color);
+            g.FillRectangle(brush, 0, 0, umlClass.Width, umlClass.Height);
+        }
+
+        private static int DrawHeader(Graphics g, UmlClass umlClass)
+        {
+            int y = Padding;
+            RectangleF area = new RectangleF(0, y, umlClass.Width, BoldFont.Height);
+            g.DrawString(umlClass.Name, BoldFont, Brushes.Black, area, CenterFormat);
+
+            return y + BoldFont.Height + Padding;
+        }
+
+        private static int DrawSection(Graphics g, List<string> lines, int y, int width)
+        {
+            g.DrawLine(Pens.Black, 0, y, width, y);
+            y += Padding;
+
+            foreach (string line in lines)
+            {
+                RectangleF area = new RectangleF(Padding, y, width - 2 * Padding, DefaultFont.Height);
+                g.DrawString(line, DefaultFont, Brushes.Black, area, LineFormat);
+                y += DefaultFont.Height + Padding;
+            }
+
+            return y + Padding;
+        }
+
+        private static void DrawBorder(Graphics g, UmlClass umlClass)
+        {
+            if (umlClass.IsSelected)
+            {
+                using Pen pen = new Pen(Color.DodgerBlue, 3);
+                g.DrawRectangle(pen, 0, 0, umlClass.Width, umlClass.Height);
+            }
+            else
+            {
+                g.DrawRectangle(Pens.Black, 0, 0, umlClass.Width, umlClass.Height);
+            }
+        }
+
+        private static void DrawResizeHandle(Graphics g, UmlClass umlClass)
+        {
+            int size = UmlClass.ResizeHandleSize;
+            g.FillRectangle(Brushes.Black, umlClass.Width - size, umlClass.Height - size, size, size);
+
+        }
+    }
+}
