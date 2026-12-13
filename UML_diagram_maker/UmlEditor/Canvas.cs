@@ -1,8 +1,11 @@
-﻿namespace DragAndDrop
+﻿using UML_diagram_maker.Entities;
+
+namespace DragAndDrop
 {
     public class Canvas
     {
         private List<Box> _boxes;
+        private List<UmlClass> classes;
         private Selection? _selection;
 
         public Canvas()
