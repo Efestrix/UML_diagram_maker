@@ -18,6 +18,9 @@ namespace UML_diagram_maker
                 UmlClass umlClass = new UmlClass(10, (i * 100) + 10);
                 this._classes.Add(umlClass);
             }
+
+            _classes[0].Attributes.Add("+ jmeno : string");
+            _classes[0].Methods.Add("+ Zvuk() : void");
         }
 
         public void Draw(Graphics g)

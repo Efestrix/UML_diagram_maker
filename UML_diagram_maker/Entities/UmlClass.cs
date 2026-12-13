@@ -16,6 +16,7 @@
         public int MaxWidth { get; set; }
         public int MaxHeight { get; set; }
         public static readonly Font DefaultFont = new Font("Arial", 10);
+        public static readonly Font BoldFont = new Font("Arial", 10, FontStyle.Bold);
         public bool IsSelected { get; set; }
 
         public UmlClass(int x, int y)
@@ -88,8 +89,29 @@
             {
                 g.DrawRectangle(Pens.Black, 0, 0, this.Width, this.Height);
             }
+            int lineHeight = DefaultFont.Height;
+            int y = 4;
+            StringFormat center = new StringFormat()
+            {
+                Alignment = StringAlignment.Center
+            };
+            g.DrawString(this.Name, BoldFont, Brushes.Black, new RectangleF(0, y, this.Width, lineHeight), center);
+            y += lineHeight + 4;
+            g.DrawLine(Pens.Black, 0, y, this.Width, y);
 
-            g.DrawString(this.Name, DefaultFont, Brushes.Black, 10, 10);
+            foreach (string attribute in this.Attributes)
+            {
+                y += 4;
+                g.DrawString(attribute, DefaultFont, Brushes.Black, new RectangleF(0, y, this.Width, lineHeight));
+                y += lineHeight;
+            }
+            g.DrawLine(Pens.Black, 0, y, this.Width, y);
+            foreach (string method in this.Methods)
+            {
+                y += 4;
+                g.DrawString(method, DefaultFont, Brushes.Black, new RectangleF(0, y, this.Width, lineHeight));
+                y += lineHeight;
+            }
             g.ResetTransform();
         }
 
