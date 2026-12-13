@@ -1,9 +1,11 @@
-﻿namespace DragAndDrop
+﻿using UML_diagram_maker.Entities;
+
+namespace UML_diagram_maker
 {
     public class ResizeSelection : Selection
     {
-        public ResizeSelection(Box box, int rx, int ry)
-            : base(box, rx, ry)
+        public ResizeSelection(UmlClass umlClass, int rx, int ry)
+            : base(umlClass, rx, ry)
         { }
 
         public override void Move(int x, int y)

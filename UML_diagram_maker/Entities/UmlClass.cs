@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace UML_diagram_maker.Entities
+﻿namespace UML_diagram_maker.Entities
 {
     public class UmlClass
     {
@@ -11,9 +7,91 @@ namespace UML_diagram_maker.Entities
         public int PositionY { get; set; }
         public int Width { get; set; }
         public int Height { get; set; }
-        public Brush Color { get; set; }
+        public Color Color { get; set; }
         public List<string> Attributes { get; set; }
         public List<string> Methods { get; set; }
         public Rectangle Bounds => new Rectangle(PositionX, PositionY, Width, Height);
+        public int MinWidth { get; set; }
+        public int MinHeight { get; set; }
+        public int MaxWidth { get; set; }
+        public int MaxHeight { get; set; }
+        public static readonly Font DefaultFont = new Font("Arial", 10);
+
+        public UmlClass(int x, int y)
+        {
+            this.PositionX = x;
+            this.PositionY = y;
+
+            this.Width = 80;
+            this.Height = 80;
+            this.Color = Color.Red;
+            this.Name = "Class";
+
+            this.MinWidth = 80;
+            this.MinHeight = 40;
+            this.MaxWidth = 320;
+            this.MaxHeight = 320;
+
+            this.Attributes = new List<string>();
+            this.Methods = new List<string>();
+        }
+
+        public void Select()
+        {
+            this.Color = Color.Blue;
+
+        }
+
+        public void Unselect()
+        {
+            this.Color = Color.Red;
+        }
+
+        public void Move(int x, int y)
+        {
+            this.PositionX = x;
+            this.PositionY = y;
+        }
+
+        public void Resize(int w, int h)
+        {
+            if (w < this.MinWidth)
+                w = this.MinWidth;
+
+            if (h < this.MinHeight)
+                h = this.MinHeight;
+
+            if (w > this.MaxWidth)
+                w = this.MaxWidth;
+
+            if (h > this.MaxHeight)
+                h = this.MaxHeight;
+
+            this.Width = w;
+            this.Height = h;
+        }
+
+        public void Draw(Graphics g)
+        {
+            using Brush brush = new SolidBrush(this.Color);
+
+            g.TranslateTransform(this.PositionX, this.PositionY);
+            g.FillRectangle(brush, 0, 0, this.Width, this.Height);
+            g.FillRectangle(Brushes.Black, this.Width - 10, this.Height - 10, 10, 10);
+            g.DrawString(this.Name, DefaultFont, Brushes.Black, 10, 10);
+            g.ResetTransform();
+        }
+
+        public bool IsInCollision(int x, int y)
+        {
+            return x > this.PositionX && x <= this.PositionX + this.Width
+                && y > this.PositionY && y <= this.PositionY + this.Height;
+        }
+
+        public bool IsInCollisionWithCorner(int x, int y)
+        {
+            return x > (this.PositionX + this.Width - 10) && x <= this.PositionX + this.Width
+                && y > (this.PositionY + this.Height - 10) && y <= this.PositionY + this.Height;
+        }
     }
 }

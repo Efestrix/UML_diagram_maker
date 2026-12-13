@@ -7,9 +7,4 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Folder Include="UmlEditor\" />
-  </ItemGroup>
-
 </Project>
