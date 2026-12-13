@@ -1,6 +1,6 @@
 ﻿namespace UML_diagram_maker
 {
-    partial class FormMain
+    partial class Form1
     {
         /// <summary>
         ///  Required designer variable.

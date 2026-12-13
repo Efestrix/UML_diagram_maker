@@ -1,8 +1,8 @@
 namespace UML_diagram_maker
 {
-    public partial class FormMain : Form
+    public partial class Form1 : Form
     {
-        public FormMain()
+        public Form1()
         {
             InitializeComponent();
         }
