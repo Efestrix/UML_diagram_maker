@@ -1,6 +1,6 @@
-﻿using UML_diagram_maker.Entities;
+﻿using UML_diagram_maker.Models;
 
-namespace UML_diagram_maker
+namespace UML_diagram_maker.Interaction
 {
     public class MoveSelection : Selection
     {
@@ -10,7 +10,7 @@ namespace UML_diagram_maker
 
         public override void Move(int x, int y)
         {
-            _selectedBox.Move(x - _relativeX, y - _relativeY);
+            this._umlClass.Move(x - this._relativeX, y - this._relativeY);
         }
     }
 }
