@@ -1,5 +1,7 @@
-﻿using UML_diagram_maker.Models;
+﻿using UML_diagram_maker.DataTypes;
+using UML_diagram_maker.Enums;
 using UML_diagram_maker.Interaction;
+using UML_diagram_maker.Models;
 
 namespace UML_diagram_maker
 {
@@ -26,9 +28,10 @@ namespace UML_diagram_maker
             }
 
             this._diagram.Classes[0].Name = "Person";
-            this._diagram.Classes[0].Attributes.Add("+ Name: string");
-            this._diagram.Classes[0].Attributes.Add("+ Age: int");
-            this._diagram.Classes[0].Methods.Add("+ Greet(): void");
+            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "Name", "string"));
+            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Private, "Age", "int"));
+            this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Public, "Greet", "void", new List<string>()));
+            this._diagram.Classes[0].Definition = Definitions.Interface;
         }
 
 

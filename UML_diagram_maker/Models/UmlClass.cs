@@ -1,14 +1,12 @@
-﻿using UML_diagram_maker.Rendering;
+﻿using UML_diagram_maker.DataTypes;
+using UML_diagram_maker.Rendering;
 
 namespace UML_diagram_maker.Models
 {
-    public class UmlClass : IDiagramElement
+    public class UmlClass : Class, IDiagramElement
     {
         public const int ResizeHandleSize = 10;
 
-        public string Name { get; set; }
-        public List<string> Attributes { get; set; }
-        public List<string> Methods { get; set; }
         public Color Color { get; set; }
         public bool IsSelected { get; set; }
 
@@ -25,11 +23,8 @@ namespace UML_diagram_maker.Models
         public Rectangle Bounds => new Rectangle(PositionX, PositionY, Width, Height);
         
 
-        public UmlClass(int x, int y)
+        public UmlClass(int x, int y) : base(null, "Class", new List<DataTypes.Attribute>(), new List<Method>())
         {
-            this.Name = "Class";
-            this.Attributes = new List<string>();
-            this.Methods = new List<string>();
             this.Color = Color.LightGray;
 
             this.PositionX = x;

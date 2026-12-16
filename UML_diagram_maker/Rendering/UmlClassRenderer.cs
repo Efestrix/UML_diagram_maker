@@ -1,4 +1,5 @@
-﻿using UML_diagram_maker.Models;
+﻿using UML_diagram_maker.DataTypes;
+using UML_diagram_maker.Models;
 
 namespace UML_diagram_maker.Rendering
 {
@@ -49,21 +50,28 @@ namespace UML_diagram_maker.Rendering
         private static int DrawHeader(Graphics g, UmlClass umlClass)
         {
             int y = Padding;
-            RectangleF area = new RectangleF(0, y, umlClass.Width, BoldFont.Height);
-            g.DrawString(umlClass.Name, BoldFont, Brushes.Black, area, CenterFormat);
+
+            string stereotype = umlClass.Definition.NaZnamenko();
+
+            if (stereotype != "")
+            {
+                RectangleF area = new RectangleF(0, y, umlClass.Width, DefaultFont.Height);
+                g.DrawString(stereotype, DefaultFont, Brushes.Black, area, CenterFormat);
+                y += DefaultFont.Height + Padding;
+            }
 
             return y + BoldFont.Height + Padding;
         }
 
-        private static int DrawSection(Graphics g, List<string> lines, int y, int width)
+        private static int DrawSection(Graphics g, IEnumerable<object> lines, int y, int width)
         {
             g.DrawLine(Pens.Black, 0, y, width, y);
             y += Padding;
 
-            foreach (string line in lines)
+            foreach (object line in lines)
             {
                 RectangleF area = new RectangleF(Padding, y, width - 2 * Padding, DefaultFont.Height);
-                g.DrawString(line, DefaultFont, Brushes.Black, area, LineFormat);
+                g.DrawString(line.ToString(), DefaultFont, Brushes.Black, area, LineFormat);
                 y += DefaultFont.Height + Padding;
             }
 

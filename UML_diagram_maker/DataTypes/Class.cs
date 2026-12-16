@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UML_diagram_maker.Enums;
+﻿using UML_diagram_maker.Enums;
 
 namespace UML_diagram_maker.DataTypes
 {
@@ -23,6 +20,11 @@ namespace UML_diagram_maker.DataTypes
             Name = name;
             Attributes = attributes;
             Methods = methods;
+        }
+
+        public override string? ToString()
+        {
+            return $"{this.Definition.NaZnamenko()} {this.Name}";
         }
     }
 }

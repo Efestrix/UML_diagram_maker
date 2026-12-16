@@ -19,5 +19,10 @@ namespace UML_diagram_maker.DataTypes
             this.Type = type;
             this.Parameters = parameters;
         }
+
+        public override string? ToString()
+        {
+            return $"{this.Visibility.NaZnamenko()} {Name}({string.Join(", ", Parameters)}): {Type}";
+        }
     }
 }
