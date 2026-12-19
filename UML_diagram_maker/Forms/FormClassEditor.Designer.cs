@@ -242,7 +242,7 @@
             // 
             comboBoxMethAccess.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxMethAccess.FormattingEnabled = true;
-            comboBoxMethAccess.Items.AddRange(new object[] { "Public (+)", "Private (-)", "Protected (#)" });
+            comboBoxMethAccess.Items.AddRange(new object[] { "Public (+)", "Internal (~)", "Private (-)", "Protected (#)" });
             comboBoxMethAccess.Location = new Point(64, 648);
             comboBoxMethAccess.Name = "comboBoxMethAccess";
             comboBoxMethAccess.Size = new Size(179, 23);
