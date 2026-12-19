@@ -33,5 +33,61 @@ namespace UML_diagram_maker
         {
             _canvas.Draw(e.Graphics);
         }
+
+
+
+        private void menuFileNew_Click(object sender, EventArgs e)
+        {
+            _canvas.Clear();
+            pictureBox.Refresh();
+        }
+        private void menuFileOpen_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void menuFileSave_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuFilePNG_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuFileKod_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuFileExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void menuEditAddClass_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuEditAddRelation_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuEditSelected_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuEditDeleteSelected_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuFileSaveAs_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

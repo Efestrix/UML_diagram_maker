@@ -4,10 +4,6 @@ namespace UML_diagram_maker.Interaction
 {
     public class ResizeSelection : Selection
     {
-        private UmlClass umlClass;
-        private int rx;
-        private int ry;
-
         public ResizeSelection(UmlClass umlClass, int rx, int ry)
             : base(umlClass, rx, ry)
         { }
