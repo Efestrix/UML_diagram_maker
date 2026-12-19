@@ -111,5 +111,10 @@ namespace UML_diagram_maker
             this._diagram.Classes.Clear();
             this.ClearSelection();
         }
+
+        public void AddClass(UmlClass umlClass)
+        {
+            this._diagram.Classes.Add(umlClass);
+        }
     }
 }

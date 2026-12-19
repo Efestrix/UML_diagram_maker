@@ -387,8 +387,10 @@
             // 
             // FormClassEditor
             // 
+            AcceptButton = buttonOk;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = buttonCancel;
             ClientSize = new Size(955, 813);
             Controls.Add(textBoxMethPara);
             Controls.Add(label8);

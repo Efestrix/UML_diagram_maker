@@ -1,3 +1,5 @@
+using UML_diagram_maker.Models;
+
 namespace UML_diagram_maker
 {
     public partial class FormMain : Form
@@ -7,6 +9,7 @@ namespace UML_diagram_maker
         public FormMain()
         {
             _canvas = new Canvas();
+
 
             InitializeComponent();
         }
@@ -67,7 +70,13 @@ namespace UML_diagram_maker
 
         private void menuEditAddClass_Click(object sender, EventArgs e)
         {
-
+            UmlClass umlClass = new UmlClass(50, 50);
+            using FormClassEditor formEdit = new FormClassEditor(umlClass);
+            if (formEdit.ShowDialog() == DialogResult.OK)
+            {
+                _canvas.AddClass(umlClass);
+                pictureBox.Refresh();
+            }
         }
 
         private void menuEditAddRelation_Click(object sender, EventArgs e)
