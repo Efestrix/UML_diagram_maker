@@ -40,6 +40,7 @@
             toolStripMenuItem1 = new ToolStripSeparator();
             menuEditSelected = new ToolStripMenuItem();
             menuEditDeleteSelected = new ToolStripMenuItem();
+            saveFileDialog1 = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -77,6 +78,7 @@
             // menuFileNew
             // 
             menuFileNew.Name = "menuFileNew";
+            menuFileNew.ShortcutKeys = Keys.Control | Keys.N;
             menuFileNew.Size = new Size(180, 22);
             menuFileNew.Text = "New";
             menuFileNew.Click += menuFileNew_Click;
@@ -84,6 +86,7 @@
             // menuFileOpen
             // 
             menuFileOpen.Name = "menuFileOpen";
+            menuFileOpen.ShortcutKeys = Keys.Control | Keys.O;
             menuFileOpen.Size = new Size(180, 22);
             menuFileOpen.Text = "Open...";
             menuFileOpen.Click += menuFileOpen_Click;
@@ -91,6 +94,7 @@
             // menuFileSave
             // 
             menuFileSave.Name = "menuFileSave";
+            menuFileSave.ShortcutKeys = Keys.Control | Keys.S;
             menuFileSave.Size = new Size(180, 22);
             menuFileSave.Text = "Save";
             menuFileSave.Click += menuFileSave_Click;
@@ -117,14 +121,14 @@
             // menuFilePNG
             // 
             menuFilePNG.Name = "menuFilePNG";
-            menuFilePNG.Size = new Size(121, 22);
+            menuFilePNG.Size = new Size(180, 22);
             menuFilePNG.Text = "PNG...";
             menuFilePNG.Click += menuFilePNG_Click;
             // 
             // menuFileKod
             // 
             menuFileKod.Name = "menuFileKod";
-            menuFileKod.Size = new Size(121, 22);
+            menuFileKod.Size = new Size(180, 22);
             menuFileKod.Text = "C# kód...";
             menuFileKod.Click += menuFileKod_Click;
             // 
@@ -150,35 +154,43 @@
             // menuEditAddClass
             // 
             menuEditAddClass.Name = "menuEditAddClass";
-            menuEditAddClass.Size = new Size(180, 22);
+            menuEditAddClass.ShortcutKeys = Keys.Control | Keys.A;
+            menuEditAddClass.Size = new Size(189, 22);
             menuEditAddClass.Text = "Add class...";
             menuEditAddClass.Click += menuEditAddClass_Click;
             // 
             // menuEditAddRelation
             // 
             menuEditAddRelation.Name = "menuEditAddRelation";
-            menuEditAddRelation.Size = new Size(180, 22);
+            menuEditAddRelation.ShortcutKeys = Keys.Control | Keys.R;
+            menuEditAddRelation.Size = new Size(189, 22);
             menuEditAddRelation.Text = "Add relation...";
             menuEditAddRelation.Click += menuEditAddRelation_Click;
             // 
             // toolStripMenuItem1
             // 
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(177, 6);
+            toolStripMenuItem1.Size = new Size(186, 6);
             // 
             // menuEditSelected
             // 
             menuEditSelected.Name = "menuEditSelected";
-            menuEditSelected.Size = new Size(180, 22);
+            menuEditSelected.Size = new Size(189, 22);
             menuEditSelected.Text = "Edit selected...";
             menuEditSelected.Click += menuEditSelected_Click;
             // 
             // menuEditDeleteSelected
             // 
             menuEditDeleteSelected.Name = "menuEditDeleteSelected";
-            menuEditDeleteSelected.Size = new Size(180, 22);
+            menuEditDeleteSelected.ShortcutKeys = Keys.Delete;
+            menuEditDeleteSelected.Size = new Size(189, 22);
             menuEditDeleteSelected.Text = "Delete selected";
             menuEditDeleteSelected.Click += menuEditDeleteSelected_Click;
+            // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.FileName = "diagram.png";
+            saveFileDialog1.Filter = "PNG obrázek (*.png)|*.png";
             // 
             // FormMain
             // 
@@ -219,5 +231,6 @@
         private ToolStripMenuItem menuEditDeleteSelected;
         private ToolStripSeparator xdToolStripMenuItem;
         private ToolStripSeparator hiToolStripMenuItem;
+        private SaveFileDialog saveFileDialog1;
     }
 }

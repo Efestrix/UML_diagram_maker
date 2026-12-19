@@ -10,6 +10,7 @@ namespace UML_diagram_maker
         private readonly Diagram _diagram;
         private Selection? _selection;
         private UmlClass? _selectedClass;
+        public UmlClass? SelectedClass => this._selectedClass;
 
         public Canvas()
         {
@@ -115,6 +116,15 @@ namespace UML_diagram_maker
         public void AddClass(UmlClass umlClass)
         {
             this._diagram.Classes.Add(umlClass);
+        }
+
+        public void DeleteSelected()
+        {
+            if (this.SelectedClass == null)
+                return;
+
+            this._diagram.Classes.Remove(SelectedClass);
+            this.ClearSelection();
         }
     }
 }

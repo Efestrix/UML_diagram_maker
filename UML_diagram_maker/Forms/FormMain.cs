@@ -1,4 +1,5 @@
 using UML_diagram_maker.Models;
+using System.Drawing.Imaging;
 
 namespace UML_diagram_maker
 {
@@ -55,7 +56,16 @@ namespace UML_diagram_maker
 
         private void menuFilePNG_Click(object sender, EventArgs e)
         {
+            if (saveFileDialog1.ShowDialog() != DialogResult.OK)
+                return;
 
+            using Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
+            using Graphics g = Graphics.FromImage(bitmap);
+
+            g.Clear(Color.White);
+            _canvas.Draw(g);
+
+            bitmap.Save(saveFileDialog1.FileName, ImageFormat.Png);
         }
 
         private void menuFileKod_Click(object sender, EventArgs e)
@@ -86,12 +96,41 @@ namespace UML_diagram_maker
 
         private void menuEditSelected_Click(object sender, EventArgs e)
         {
+            if (_canvas.SelectedClass == null)
+            {
+                MessageBox.Show("Nejdřív vyberte třídu", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using FormClassEditor formEdit = new FormClassEditor(_canvas.SelectedClass);
+            if (formEdit.ShowDialog() == DialogResult.OK)
+            {
+                pictureBox.Refresh();
+            }
+
 
         }
 
         private void menuEditDeleteSelected_Click(object sender, EventArgs e)
         {
+            UmlClass? selected = _canvas.SelectedClass;
 
+            if (selected == null)
+                return;
+
+            DialogResult result = MessageBox.Show
+                (
+                    $"Opravdu chcete smazat třídu {selected.Name}?",
+                    "Smazat třídu",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+
+            if (result == DialogResult.Yes)
+            {
+                _canvas.DeleteSelected();
+                pictureBox.Refresh();
+            }
         }
 
         private void menuFileSaveAs_Click(object sender, EventArgs e)

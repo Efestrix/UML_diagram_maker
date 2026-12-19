@@ -44,7 +44,6 @@
             comboBoxAttAccess = new ComboBox();
             buttonAddAtt = new Button();
             dataGridViewAtt = new DataGridView();
-            dataGridViewMeth = new DataGridView();
             buttonAddMeth = new Button();
             comboBoxMethAccess = new ComboBox();
             label4 = new Label();
@@ -63,6 +62,9 @@
             textBoxMethPara = new TextBox();
             buttonAttRem = new Button();
             buttonMethRem = new Button();
+            dataGridViewMeth = new DataGridView();
+            buttonAttUpdate = new Button();
+            buttonMethUpdate = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridViewAtt).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewMeth).BeginInit();
             SuspendLayout();
@@ -202,7 +204,7 @@
             // 
             buttonAddAtt.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             buttonAddAtt.ForeColor = Color.Orange;
-            buttonAddAtt.Location = new Point(155, 123);
+            buttonAddAtt.Location = new Point(158, 122);
             buttonAddAtt.Name = "buttonAddAtt";
             buttonAddAtt.Size = new Size(55, 30);
             buttonAddAtt.TabIndex = 16;
@@ -215,35 +217,26 @@
             dataGridViewAtt.AllowUserToAddRows = false;
             dataGridViewAtt.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewAtt.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewAtt.Location = new Point(300, 123);
+            dataGridViewAtt.Location = new Point(374, 123);
             dataGridViewAtt.MultiSelect = false;
             dataGridViewAtt.Name = "dataGridViewAtt";
             dataGridViewAtt.ReadOnly = true;
             dataGridViewAtt.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewAtt.Size = new Size(607, 284);
+            dataGridViewAtt.Size = new Size(605, 284);
             dataGridViewAtt.TabIndex = 17;
-            // 
-            // dataGridViewMeth
-            // 
-            dataGridViewMeth.AllowUserToAddRows = false;
-            dataGridViewMeth.AllowUserToDeleteRows = false;
-            dataGridViewMeth.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewMeth.Location = new Point(302, 454);
-            dataGridViewMeth.Name = "dataGridViewMeth";
-            dataGridViewMeth.ReadOnly = true;
-            dataGridViewMeth.Size = new Size(607, 284);
-            dataGridViewMeth.TabIndex = 28;
+            dataGridViewAtt.SelectionChanged += dataGridViewAtt_SelectionChanged;
             // 
             // buttonAddMeth
             // 
             buttonAddMeth.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             buttonAddMeth.ForeColor = Color.Orange;
-            buttonAddMeth.Location = new Point(155, 453);
+            buttonAddMeth.Location = new Point(158, 452);
             buttonAddMeth.Name = "buttonAddMeth";
             buttonAddMeth.Size = new Size(55, 31);
             buttonAddMeth.TabIndex = 27;
             buttonAddMeth.Text = "Add";
             buttonAddMeth.UseVisualStyleBackColor = true;
+            buttonAddMeth.Click += buttonAddMeth_Click;
             // 
             // comboBoxMethAccess
             // 
@@ -314,7 +307,7 @@
             buttonOk.BackColor = Color.White;
             buttonOk.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             buttonOk.ForeColor = Color.FromArgb(0, 192, 0);
-            buttonOk.Location = new Point(781, 771);
+            buttonOk.Location = new Point(857, 771);
             buttonOk.Margin = new Padding(0);
             buttonOk.Name = "buttonOk";
             buttonOk.Size = new Size(55, 30);
@@ -327,7 +320,7 @@
             // 
             buttonCancel.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             buttonCancel.ForeColor = Color.FromArgb(192, 0, 0);
-            buttonCancel.Location = new Point(852, 771);
+            buttonCancel.Location = new Point(924, 771);
             buttonCancel.Name = "buttonCancel";
             buttonCancel.Size = new Size(55, 30);
             buttonCancel.TabIndex = 30;
@@ -408,12 +401,51 @@
             // 
             buttonMethRem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
             buttonMethRem.ForeColor = Color.FromArgb(192, 0, 0);
-            buttonMethRem.Location = new Point(219, 453);
+            buttonMethRem.Location = new Point(219, 452);
             buttonMethRem.Name = "buttonMethRem";
             buttonMethRem.Size = new Size(65, 31);
             buttonMethRem.TabIndex = 39;
             buttonMethRem.Text = "Remove";
             buttonMethRem.UseVisualStyleBackColor = true;
+            buttonMethRem.Click += buttonMethRem_Click;
+            // 
+            // dataGridViewMeth
+            // 
+            dataGridViewMeth.AllowUserToAddRows = false;
+            dataGridViewMeth.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridViewMeth.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewMeth.Location = new Point(372, 453);
+            dataGridViewMeth.MultiSelect = false;
+            dataGridViewMeth.Name = "dataGridViewMeth";
+            dataGridViewMeth.ReadOnly = true;
+            dataGridViewMeth.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewMeth.Size = new Size(607, 284);
+            dataGridViewMeth.TabIndex = 40;
+            dataGridViewMeth.SelectionChanged += dataGridViewMeth_SelectionChanged;
+            // 
+            // buttonAttUpdate
+            // 
+            buttonAttUpdate.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            buttonAttUpdate.ForeColor = Color.SteelBlue;
+            buttonAttUpdate.Location = new Point(290, 122);
+            buttonAttUpdate.Name = "buttonAttUpdate";
+            buttonAttUpdate.Size = new Size(65, 30);
+            buttonAttUpdate.TabIndex = 41;
+            buttonAttUpdate.Text = "Update";
+            buttonAttUpdate.UseVisualStyleBackColor = true;
+            buttonAttUpdate.Click += buttonAttUpdate_Click;
+            // 
+            // buttonMethUpdate
+            // 
+            buttonMethUpdate.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            buttonMethUpdate.ForeColor = Color.SteelBlue;
+            buttonMethUpdate.Location = new Point(290, 453);
+            buttonMethUpdate.Name = "buttonMethUpdate";
+            buttonMethUpdate.Size = new Size(65, 30);
+            buttonMethUpdate.TabIndex = 42;
+            buttonMethUpdate.Text = "Update";
+            buttonMethUpdate.UseVisualStyleBackColor = true;
+            buttonMethUpdate.Click += buttonMethUpdate_Click;
             // 
             // FormClassEditor
             // 
@@ -421,7 +453,10 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = buttonCancel;
-            ClientSize = new Size(955, 813);
+            ClientSize = new Size(1012, 813);
+            Controls.Add(buttonMethUpdate);
+            Controls.Add(buttonAttUpdate);
+            Controls.Add(dataGridViewMeth);
             Controls.Add(buttonMethRem);
             Controls.Add(buttonAttRem);
             Controls.Add(textBoxMethPara);
@@ -432,7 +467,6 @@
             Controls.Add(checkBoxMethStatic);
             Controls.Add(buttonCancel);
             Controls.Add(buttonOk);
-            Controls.Add(dataGridViewMeth);
             Controls.Add(buttonAddMeth);
             Controls.Add(comboBoxMethAccess);
             Controls.Add(label4);
@@ -483,7 +517,6 @@
         private ComboBox comboBoxAttAccess;
         private Button buttonAddAtt;
         private DataGridView dataGridViewAtt;
-        private DataGridView dataGridViewMeth;
         private Button buttonAddMeth;
         private ComboBox comboBoxMethAccess;
         private Label label4;
@@ -502,5 +535,8 @@
         private TextBox textBoxMethPara;
         private Button buttonAttRem;
         private Button buttonMethRem;
+        private DataGridView dataGridViewMeth;
+        private Button buttonAttUpdate;
+        private Button buttonMethUpdate;
     }
 }

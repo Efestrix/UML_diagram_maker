@@ -11,6 +11,8 @@ namespace UML_diagram_maker.DataTypes
         public string Name { get; set; }
         public string Type { get; set; }
         public ICollection<string> Parameters { get; set; } = new List<string>();
+        public bool IsStatic { get; set; } = false;
+        public bool IsAbstract { get; set; } = false;
 
         public Method(Visibilities visibility, string name, string type, ICollection<string> parameters)
         {

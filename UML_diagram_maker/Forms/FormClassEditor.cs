@@ -67,6 +67,9 @@ namespace UML_diagram_maker
                         new List<string>(m.Parameters)
                     );
 
+                copy.IsStatic = m.IsStatic;
+                copy.IsAbstract = m.IsAbstract;
+
                 this._methods.Add(copy);
             }
         }
@@ -114,7 +117,7 @@ namespace UML_diagram_maker
         {
             if (string.IsNullOrWhiteSpace(textBoxAttName.Text))
             {
-                MessageBox.Show("Zadejte název atributů", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Zadejte název atributu", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 textBoxAttName.Focus();
                 return;
             }
@@ -149,6 +152,127 @@ namespace UML_diagram_maker
             DataTypes.Attribute selected = (DataTypes.Attribute)dataGridViewAtt.CurrentRow.DataBoundItem;
 
             this._attributes.Remove(selected);
+        }
+
+        private void buttonAddMeth_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(textBoxMethName.Text))
+            {
+                MessageBox.Show("Zadejte název metody", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                textBoxMethName.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(textBoxMethType.Text))
+            {
+                MessageBox.Show("Zadejte návratový typ metody", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                textBoxMethType.Focus();
+                return;
+            }
+
+            Visibilities visibility = UmlNotation.IndexToVisibility(comboBoxMethAccess.SelectedIndex);
+
+            string[] parts = textBoxMethPara.Text.Split(',',
+                StringSplitOptions.RemoveEmptyEntries |
+                StringSplitOptions.TrimEntries);
+
+            Method method = new Method
+                (
+                    visibility,
+                    textBoxMethName.Text.Trim(),
+                    textBoxMethType.Text.Trim(),
+                    parts.ToList()
+                );
+
+            method.IsStatic = checkBoxMethStatic.Checked;
+            method.IsAbstract = checkBoxMethAb.Checked;
+
+            this._methods.Add(method);
+        }
+
+        private void buttonMethRem_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewMeth.CurrentRow == null)
+                return;
+
+            Method selected = (Method)dataGridViewMeth.CurrentRow.DataBoundItem;
+
+            this._methods.Remove(selected);
+        }
+        private void dataGridViewAtt_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dataGridViewAtt.CurrentRow == null)
+                return;
+
+            DataTypes.Attribute a = (DataTypes.Attribute)dataGridViewAtt.CurrentRow.DataBoundItem;
+
+            comboBoxAttAccess.SelectedIndex = UmlNotation.VisibilityToIndex(a.Visibility);
+            textBoxAttName.Text = a.Name;
+            textBoxAttType.Text = a.DataType;
+            checkBoxAttStatic.Checked = a.IsStatic;
+            checkBoxAttReadonly.Checked = a.IsReadOnly;
+        }
+
+        private void buttonAttUpdate_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewAtt.CurrentRow == null)
+                return;
+
+            if (string.IsNullOrWhiteSpace(textBoxAttName.Text) ||
+                string.IsNullOrWhiteSpace(textBoxAttType.Text))
+            {
+                MessageBox.Show("Zadejte název i typ atributu", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataTypes.Attribute a = (DataTypes.Attribute)dataGridViewAtt.CurrentRow.DataBoundItem;
+
+            a.Visibility = UmlNotation.IndexToVisibility(comboBoxAttAccess.SelectedIndex);
+            a.Name = textBoxAttName.Text.Trim();
+            a.DataType = textBoxAttType.Text.Trim();
+            a.IsStatic = checkBoxAttStatic.Checked;
+            a.IsReadOnly = checkBoxAttReadonly.Checked;
+
+            _attributes.ResetItem(_attributes.IndexOf(a));
+        }
+
+        private void dataGridViewMeth_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dataGridViewMeth.CurrentRow == null)
+                return;
+
+            Method m = (Method)dataGridViewMeth.CurrentRow.DataBoundItem;
+
+            comboBoxMethAccess.SelectedIndex = UmlNotation.VisibilityToIndex(m.Visibility);
+            textBoxMethName.Text = m.Name;
+            textBoxMethType.Text = m.Type;
+            textBoxMethPara.Text = string.Join(", ", m.Parameters);
+            checkBoxMethStatic.Checked = m.IsStatic;
+            checkBoxMethAb.Checked = m.IsAbstract;
+        }
+        private void buttonMethUpdate_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewMeth.CurrentRow == null)
+                return;
+
+            if (string.IsNullOrWhiteSpace(textBoxMethName.Text) || string.IsNullOrWhiteSpace(textBoxMethType.Text))
+            {
+                MessageBox.Show("Zadejte název i návratový typ metody", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Method m = (Method)dataGridViewMeth.CurrentRow.DataBoundItem;
+
+            m.Visibility = UmlNotation.IndexToVisibility(comboBoxMethAccess.SelectedIndex);
+            m.Name = textBoxMethName.Text.Trim();
+            m.Type = textBoxMethType.Text.Trim();
+            m.Parameters = textBoxMethPara.Text
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .ToList();
+            m.IsStatic = checkBoxMethStatic.Checked;
+            m.IsAbstract = checkBoxMethAb.Checked;
+
+            _methods.ResetItem(_methods.IndexOf(m));
         }
     }
 }
