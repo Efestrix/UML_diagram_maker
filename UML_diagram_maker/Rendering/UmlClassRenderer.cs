@@ -8,6 +8,7 @@ namespace UML_diagram_maker.Rendering
         private const int Padding = 4;
 
         private static readonly Font DefaultFont = new Font("Arial", 10);
+        private static readonly Font ItalicFont = new Font("Arial", 10, FontStyle.Italic);
         private static readonly Font BoldFont = new Font("Arial", 10, FontStyle.Bold);
         private static readonly StringFormat CenterFormat = new StringFormat
         {
@@ -55,12 +56,24 @@ namespace UML_diagram_maker.Rendering
 
             if (stereotype != "")
             {
-                RectangleF area = new RectangleF(0, y, umlClass.Width, DefaultFont.Height);
-                g.DrawString(stereotype, DefaultFont, Brushes.Black, area, CenterFormat);
-                y += DefaultFont.Height + Padding;
+                if (stereotype == "<<abstract>>")
+                {
+                    RectangleF area = new RectangleF(0, y, umlClass.Width, ItalicFont.Height);
+                    g.DrawString(stereotype, ItalicFont, Brushes.Black, area, CenterFormat);
+                    y += ItalicFont.Height + Padding;
+                }
+                else
+                {
+                    RectangleF area = new RectangleF(0, y, umlClass.Width, BoldFont.Height);
+                    g.DrawString(stereotype, BoldFont, Brushes.Black, area, CenterFormat);
+                    y += BoldFont.Height + Padding;
+                }
             }
 
-            return y + BoldFont.Height + Padding;
+            RectangleF nameArea = new RectangleF(0, y, umlClass.Width, DefaultFont.Height);
+            g.DrawString(umlClass.Name, DefaultFont, Brushes.Black, nameArea, CenterFormat);  
+
+            return y + DefaultFont.Height + Padding;
         }
 
         private static int DrawSection(Graphics g, IEnumerable<object> lines, int y, int width)

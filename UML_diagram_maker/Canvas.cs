@@ -29,9 +29,21 @@ namespace UML_diagram_maker
 
             this._diagram.Classes[0].Name = "Person";
             this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "Name", "string"));
-            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Private, "Age", "int"));
+            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Protected, "Age", "int"));
+            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Internal, "Age", "int"));
             this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Public, "Greet", "void", new List<string>()));
-            this._diagram.Classes[0].Definition = Definitions.Interface;
+            this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Private, "Hello", "string", new List<string>() { "gay", "world" }));
+            this._diagram.Classes[0].Definition = Definitions.Abstract;
+
+            this._diagram.Classes[1].Name = "Student";
+            this._diagram.Classes[1].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "StudentId", "int"));
+            this._diagram.Classes[1].Methods.Add(new Method(Visibilities.Public, "Enroll", "void", new List<string>()));
+
+            this._diagram.Classes[2].Name = "Teacher";
+            this._diagram.Classes[2].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "EmployeeId", "int"));
+            this._diagram.Classes[2].Methods.Add(new Method(Visibilities.Public, "AssignGrade", "void", new List<string>()));
+            this._diagram.Classes[2].Definition = Definitions.Interface;
+
         }
 
 
