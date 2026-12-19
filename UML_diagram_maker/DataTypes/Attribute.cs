@@ -19,7 +19,8 @@ namespace UML_diagram_maker.DataTypes
 
         public override string? ToString()
         {
-            return $"{this.Visibility.NaZnamenko()} {Name}: {DataType} {IsReadOnly}";
+            string readOnly = this.IsReadOnly ? " {readOnly}" : "";
+            return $"{this.Visibility.NaZnamenko()} {Name}: {DataType} {readOnly}" ;
         }
     }
 }
