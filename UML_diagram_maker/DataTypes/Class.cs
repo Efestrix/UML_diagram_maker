@@ -13,6 +13,7 @@ namespace UML_diagram_maker.DataTypes
         public string Name { get; set; }
         public ICollection<Attribute> Attributes { get; set; } = new List<Attribute>();
         public ICollection<Method> Methods { get; set; } = new List<Method>();
+        public Visibilities Visibility { get; set; } = Visibilities.Public;
 
         public Class(Definitions? definition, string name, ICollection<Attribute> attributes, ICollection<Method> methods)
         {

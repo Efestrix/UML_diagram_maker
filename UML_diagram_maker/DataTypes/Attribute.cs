@@ -7,6 +7,8 @@ namespace UML_diagram_maker.DataTypes
         public Visibilities Visibility { get; set; }
         public string Name { get; set; }
         public string DataType { get; set; }
+        public bool IsStatic { get; set; } = false;
+        public bool IsReadOnly { get; set; } = false;
 
         public Attribute(Visibilities visibility, string name, string dataType)
         {

@@ -61,6 +61,8 @@
             checkBoxMethAb = new CheckBox();
             label8 = new Label();
             textBoxMethPara = new TextBox();
+            buttonAttRem = new Button();
+            buttonMethRem = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridViewAtt).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewMeth).BeginInit();
             SuspendLayout();
@@ -199,21 +201,25 @@
             // buttonAddAtt
             // 
             buttonAddAtt.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
-            buttonAddAtt.Location = new Point(188, 125);
+            buttonAddAtt.ForeColor = Color.Orange;
+            buttonAddAtt.Location = new Point(155, 123);
             buttonAddAtt.Name = "buttonAddAtt";
             buttonAddAtt.Size = new Size(55, 30);
             buttonAddAtt.TabIndex = 16;
             buttonAddAtt.Text = "Add";
             buttonAddAtt.UseVisualStyleBackColor = true;
+            buttonAddAtt.Click += buttonAddAtt_Click;
             // 
             // dataGridViewAtt
             // 
             dataGridViewAtt.AllowUserToAddRows = false;
-            dataGridViewAtt.AllowUserToDeleteRows = false;
+            dataGridViewAtt.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewAtt.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewAtt.Location = new Point(300, 123);
+            dataGridViewAtt.MultiSelect = false;
             dataGridViewAtt.Name = "dataGridViewAtt";
             dataGridViewAtt.ReadOnly = true;
+            dataGridViewAtt.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewAtt.Size = new Size(607, 284);
             dataGridViewAtt.TabIndex = 17;
             // 
@@ -231,9 +237,10 @@
             // buttonAddMeth
             // 
             buttonAddMeth.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
-            buttonAddMeth.Location = new Point(190, 456);
+            buttonAddMeth.ForeColor = Color.Orange;
+            buttonAddMeth.Location = new Point(155, 453);
             buttonAddMeth.Name = "buttonAddMeth";
-            buttonAddMeth.Size = new Size(55, 30);
+            buttonAddMeth.Size = new Size(55, 31);
             buttonAddMeth.TabIndex = 27;
             buttonAddMeth.Text = "Add";
             buttonAddMeth.UseVisualStyleBackColor = true;
@@ -385,6 +392,29 @@
             textBoxMethPara.Size = new Size(179, 23);
             textBoxMethPara.TabIndex = 36;
             // 
+            // buttonAttRem
+            // 
+            buttonAttRem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            buttonAttRem.ForeColor = Color.FromArgb(192, 0, 0);
+            buttonAttRem.Location = new Point(219, 122);
+            buttonAttRem.Name = "buttonAttRem";
+            buttonAttRem.Size = new Size(65, 30);
+            buttonAttRem.TabIndex = 37;
+            buttonAttRem.Text = "Remove";
+            buttonAttRem.UseVisualStyleBackColor = true;
+            buttonAttRem.Click += buttonAttRem_Click;
+            // 
+            // buttonMethRem
+            // 
+            buttonMethRem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 238);
+            buttonMethRem.ForeColor = Color.FromArgb(192, 0, 0);
+            buttonMethRem.Location = new Point(219, 453);
+            buttonMethRem.Name = "buttonMethRem";
+            buttonMethRem.Size = new Size(65, 31);
+            buttonMethRem.TabIndex = 39;
+            buttonMethRem.Text = "Remove";
+            buttonMethRem.UseVisualStyleBackColor = true;
+            // 
             // FormClassEditor
             // 
             AcceptButton = buttonOk;
@@ -392,6 +422,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = buttonCancel;
             ClientSize = new Size(955, 813);
+            Controls.Add(buttonMethRem);
+            Controls.Add(buttonAttRem);
             Controls.Add(textBoxMethPara);
             Controls.Add(label8);
             Controls.Add(checkBoxMethAb);
@@ -468,5 +500,7 @@
         private CheckBox checkBoxMethAb;
         private Label label8;
         private TextBox textBoxMethPara;
+        private Button buttonAttRem;
+        private Button buttonMethRem;
     }
 }
