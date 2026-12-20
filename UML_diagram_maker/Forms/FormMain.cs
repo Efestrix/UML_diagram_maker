@@ -1,0 +1,167 @@
+using UML_diagram_maker.Models;
+using System.Drawing.Imaging;
+using UML_diagram_maker.Storage;
+using System.Text.Json;
+
+namespace UML_diagram_maker
+{
+    public partial class FormMain : Form
+    {
+        private Canvas _canvas;
+
+        public FormMain()
+        {
+            _canvas = new Canvas();
+
+
+            InitializeComponent();
+        }
+
+        private void pictureBox_MouseUp(object sender, MouseEventArgs e)
+        {
+            _canvas.EndDrag();
+            pictureBox.Refresh();
+        }
+
+        private void pictureBox_MouseDown(object sender, MouseEventArgs e)
+        {
+            _canvas.Select(e.X, e.Y);
+            pictureBox.Refresh();
+        }
+
+        private void pictureBox_MouseMove(object sender, MouseEventArgs e)
+        {
+            _canvas.Move(e.X, e.Y);
+            pictureBox.Refresh();
+        }
+
+        private void pictureBox_Paint(object sender, PaintEventArgs e)
+        {
+            _canvas.Draw(e.Graphics);
+        }
+
+
+
+        private void menuFileNew_Click(object sender, EventArgs e)
+        {
+            _canvas.Clear();
+            pictureBox.Refresh();
+        }
+        private void menuFileOpen_Click(object sender, EventArgs e)
+        {
+            if (openFileDialog1.ShowDialog() != DialogResult.OK)
+                return;
+
+            try
+            {
+                Diagram? loaded = DiagramStorage.Load(openFileDialog1.FileName);
+                if (loaded == null)
+                {
+                    MessageBox.Show("Soubor neobsahuje diagram.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                _canvas.LoadDiagram(loaded);
+                pictureBox.Refresh();
+            } catch (JsonException)
+            {
+                MessageBox.Show("Soubor není platný diagram.", "Chyba", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            } catch (IOException ex)
+            {
+                MessageBox.Show($"Soubor nejde otevřít: {ex.Message}", "Chyba", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void menuFileSave_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuFilePNG_Click(object sender, EventArgs e)
+        {
+            if (saveFileDialog1.ShowDialog() != DialogResult.OK)
+                return;
+
+            using Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
+            using Graphics g = Graphics.FromImage(bitmap);
+
+            _canvas.Clear();
+            g.Clear(Color.White);
+            _canvas.Draw(g);
+
+            bitmap.Save(saveFileDialog1.FileName, ImageFormat.Png);
+        }
+
+        private void menuFileKod_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuFileExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void menuEditAddClass_Click(object sender, EventArgs e)
+        {
+            UmlClass umlClass = new UmlClass(0, 0);
+            using FormClassEditor formEdit = new FormClassEditor(umlClass);
+            if (formEdit.ShowDialog() == DialogResult.OK)
+            {
+                _canvas.AddClass(umlClass, pictureBox.Width, pictureBox.Height);
+                pictureBox.Refresh();
+            }
+        }
+
+        private void menuEditAddRelation_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuEditSelected_Click(object sender, EventArgs e)
+        {
+            if (_canvas.SelectedClass == null)
+            {
+                MessageBox.Show("Nejdřív vyberte třídu", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using FormClassEditor formEdit = new FormClassEditor(_canvas.SelectedClass);
+            if (formEdit.ShowDialog() == DialogResult.OK)
+            {
+                pictureBox.Refresh();
+            }
+
+
+        }
+
+        private void menuEditDeleteSelected_Click(object sender, EventArgs e)
+        {
+            UmlClass? selected = _canvas.SelectedClass;
+
+            if (selected == null)
+                return;
+
+            DialogResult result = MessageBox.Show
+                (
+                    $"Opravdu chcete smazat třídu {selected.Name}?",
+                    "Smazat třídu",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+
+            if (result == DialogResult.Yes)
+            {
+                _canvas.DeleteSelected();
+                pictureBox.Refresh();
+            }
+        }
+
+        private void menuFileSaveAs_Click(object sender, EventArgs e)
+        {
+            if (saveFileDialog2.ShowDialog() != DialogResult.OK)
+                return;
+
+            DiagramStorage.Save(_canvas.Diagram, saveFileDialog2.FileName);
+        }
+    }
+}

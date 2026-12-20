@@ -1,15 +1,15 @@
-﻿using UML_diagram_maker.Rendering;
+﻿using System.Text.Json.Serialization;
+using UML_diagram_maker.DataTypes;
+using UML_diagram_maker.Rendering;
 
 namespace UML_diagram_maker.Models
 {
-    public class UmlClass : IDiagramElement
+    public class UmlClass : Class, IDiagramElement
     {
         public const int ResizeHandleSize = 10;
-
-        public string Name { get; set; }
-        public List<string> Attributes { get; set; }
-        public List<string> Methods { get; set; }
+        [JsonIgnore]
         public Color Color { get; set; }
+        [JsonIgnore]
         public bool IsSelected { get; set; }
 
         public int PositionX { get; set; }
@@ -17,19 +17,20 @@ namespace UML_diagram_maker.Models
         public int Width { get; set; }
         public int Height { get; set; }
 
+        [JsonIgnore]
         public int MinWidth { get; set; } = 80;
+        [JsonIgnore]
         public int MinHeight { get; set; } = 60;
+        [JsonIgnore]
         public int MaxWidth { get; set; } = 400;
+        [JsonIgnore]
         public int MaxHeight { get; set; } = 400;
-
+        [JsonIgnore]
         public Rectangle Bounds => new Rectangle(PositionX, PositionY, Width, Height);
         
 
-        public UmlClass(int x, int y)
+        public UmlClass(int x, int y) : base(null, "Class", new List<DataTypes.Attribute>(), new List<Method>())
         {
-            this.Name = "Class";
-            this.Attributes = new List<string>();
-            this.Methods = new List<string>();
             this.Color = Color.LightGray;
 
             this.PositionX = x;
@@ -37,6 +38,10 @@ namespace UML_diagram_maker.Models
             this.Width = 160;
             this.Height = 120;
         }
+
+        [JsonConstructor]
+        public UmlClass() : this(0, 0)
+        { }
 
         public void Move(int x, int y)
         {

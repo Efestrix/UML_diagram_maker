@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UML_diagram_maker.Enums;
+﻿using UML_diagram_maker.Enums;
 
 namespace UML_diagram_maker.DataTypes
 {
@@ -14,15 +11,21 @@ namespace UML_diagram_maker.DataTypes
 
         public Definitions? Definition { get; set; }
         public string Name { get; set; }
-        public ICollection<Attribute>? Attributes { get; set; } = new List<Attribute>();
-        public ICollection<Method>? Methods { get; set; } = new List<Method>();
+        public ICollection<Attribute> Attributes { get; set; } = new List<Attribute>();
+        public ICollection<Method> Methods { get; set; } = new List<Method>();
+        public Visibilities Visibility { get; set; } = Visibilities.Public;
 
-        public Class(Definitions? definition, string name, ICollection<Attribute>? attributes, ICollection<Method>? methods)
+        public Class(Definitions? definition, string name, ICollection<Attribute> attributes, ICollection<Method> methods)
         {
             Definition = definition;
             Name = name;
             Attributes = attributes;
             Methods = methods;
+        }
+
+        public override string? ToString()
+        {
+            return $"{this.Definition.NaZnamenko()} {this.Name}";
         }
     }
 }

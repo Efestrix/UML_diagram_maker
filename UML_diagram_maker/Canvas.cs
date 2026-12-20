@@ -1,5 +1,7 @@
-﻿using UML_diagram_maker.Models;
+﻿using UML_diagram_maker.DataTypes;
+using UML_diagram_maker.Enums;
 using UML_diagram_maker.Interaction;
+using UML_diagram_maker.Models;
 
 namespace UML_diagram_maker
 {
@@ -8,6 +10,8 @@ namespace UML_diagram_maker
         private readonly Diagram _diagram;
         private Selection? _selection;
         private UmlClass? _selectedClass;
+        public UmlClass? SelectedClass => this._selectedClass;
+        public Diagram Diagram => this._diagram;
 
         public Canvas()
         {
@@ -25,12 +29,27 @@ namespace UML_diagram_maker
                 this._diagram.Classes.Add(umlClass);
             }
 
-            this._diagram.Classes[0].Name = "Person";
-            this._diagram.Classes[0].Attributes.Add("+ Name: string");
-            this._diagram.Classes[0].Attributes.Add("+ Age: int");
-            this._diagram.Classes[0].Methods.Add("+ Greet(): void");
+            Data();
         }
+        private void Data()
+        {
+            this._diagram.Classes[0].Name = "Person";
+            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "Name", "string"));
+            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Protected, "Age", "int"));
+            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Internal, "Age", "int"));
+            this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Public, "Greet", "void", new List<string>()));
+            this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Private, "Hello", "string", new List<string>() { "gay", "world" }));
+            this._diagram.Classes[0].Definition = Definitions.Abstract;
 
+            this._diagram.Classes[1].Name = "Student";
+            this._diagram.Classes[1].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "StudentId", "int"));
+            this._diagram.Classes[1].Methods.Add(new Method(Visibilities.Public, "Enroll", "void", new List<string>()));
+
+            this._diagram.Classes[2].Name = "Teacher";
+            this._diagram.Classes[2].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "EmployeeId", "int"));
+            this._diagram.Classes[2].Methods.Add(new Method(Visibilities.Public, "AssignGrade", "void", new List<string>()));
+            this._diagram.Classes[2].Definition = Definitions.Interface;
+        }
 
         public void Draw(Graphics g)
         {
@@ -88,6 +107,57 @@ namespace UML_diagram_maker
         {
             this._diagram.Classes.Remove(umlClass);
             this._diagram.Classes.Add(umlClass);
+        }
+        public void Clear()
+        {
+            this._diagram.Classes.Clear();
+            this.ClearSelection();
+        }
+
+        public void AddClass(UmlClass umlClass, int canvasWidth , int canvasHeight)
+        {
+            int x = Math.Max(0, (canvasWidth - umlClass.Width) / 2);
+            int y = Math.Max(0, (canvasHeight - umlClass.Height) / 2);
+
+            const int step = 20;
+            while (this.IsPositionTaken(x, y))
+            {
+                x += step;
+                y += step;
+            }
+
+            umlClass.Move(x, y);
+            this._diagram.Classes.Add(umlClass);
+
+            this.ClearSelection();
+            umlClass.IsSelected = true;
+            this._selectedClass = umlClass;
+        }
+
+        private bool IsPositionTaken(int x, int y)
+        {
+            foreach (UmlClass c in this._diagram.Classes)
+            {
+                if (c.PositionX == x && c.PositionY == y)
+                    return true;
+            }
+            return false;
+        }
+
+        public void DeleteSelected()
+        {
+            if (this.SelectedClass == null)
+                return;
+
+            this._diagram.Classes.Remove(SelectedClass);
+            this.ClearSelection();
+        }
+
+        public void LoadDiagram(Diagram loaded)
+        {
+            this.ClearSelection();
+            this._diagram.Classes.Clear();
+            this._diagram.Classes.AddRange(loaded.Classes);
         }
     }
 }

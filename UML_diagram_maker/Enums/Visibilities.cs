@@ -4,11 +4,11 @@ using System.Text;
 
 namespace UML_diagram_maker.Enums
 {
-    public enum Visibilities
-    {
+     public enum Visibilities
+     {
         Public,
         Private,
         Protected,
         Internal
-    }
+     }
 }
