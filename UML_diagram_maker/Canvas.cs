@@ -11,6 +11,7 @@ namespace UML_diagram_maker
         private Selection? _selection;
         private UmlClass? _selectedClass;
         public UmlClass? SelectedClass => this._selectedClass;
+        public Diagram Diagram => this._diagram;
 
         public Canvas()
         {
@@ -113,9 +114,34 @@ namespace UML_diagram_maker
             this.ClearSelection();
         }
 
-        public void AddClass(UmlClass umlClass)
+        public void AddClass(UmlClass umlClass, int canvasWidth , int canvasHeight)
         {
+            int x = Math.Max(0, (canvasWidth - umlClass.Width) / 2);
+            int y = Math.Max(0, (canvasHeight - umlClass.Height) / 2);
+
+            const int step = 20;
+            while (this.IsPositionTaken(x, y))
+            {
+                x += step;
+                y += step;
+            }
+
+            umlClass.Move(x, y);
             this._diagram.Classes.Add(umlClass);
+
+            this.ClearSelection();
+            umlClass.IsSelected = true;
+            this._selectedClass = umlClass;
+        }
+
+        private bool IsPositionTaken(int x, int y)
+        {
+            foreach (UmlClass c in this._diagram.Classes)
+            {
+                if (c.PositionX == x && c.PositionY == y)
+                    return true;
+            }
+            return false;
         }
 
         public void DeleteSelected()

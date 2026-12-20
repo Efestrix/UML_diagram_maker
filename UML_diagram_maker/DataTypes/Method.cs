@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
+using System.Text.Json.Serialization;
 using UML_diagram_maker.Enums;
 
 namespace UML_diagram_maker.DataTypes
@@ -14,6 +15,7 @@ namespace UML_diagram_maker.DataTypes
         [Browsable(false)]
         public ICollection<string> Parameters { get; set; } = new List<string>();
         [DisplayName("Parameters")]
+        [JsonIgnore]
         public string ParametersText => string.Join(", ", Parameters);
         public bool IsStatic { get; set; } = false;
         public bool IsAbstract { get; set; } = false;

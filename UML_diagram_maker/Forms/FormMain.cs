@@ -1,5 +1,6 @@
 using UML_diagram_maker.Models;
 using System.Drawing.Imaging;
+using UML_diagram_maker.Storage;
 
 namespace UML_diagram_maker
 {
@@ -62,6 +63,7 @@ namespace UML_diagram_maker
             using Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
             using Graphics g = Graphics.FromImage(bitmap);
 
+            _canvas.Clear();
             g.Clear(Color.White);
             _canvas.Draw(g);
 
@@ -80,11 +82,11 @@ namespace UML_diagram_maker
 
         private void menuEditAddClass_Click(object sender, EventArgs e)
         {
-            UmlClass umlClass = new UmlClass(50, 50);
+            UmlClass umlClass = new UmlClass(0, 0);
             using FormClassEditor formEdit = new FormClassEditor(umlClass);
             if (formEdit.ShowDialog() == DialogResult.OK)
             {
-                _canvas.AddClass(umlClass);
+                _canvas.AddClass(umlClass, pictureBox.Width, pictureBox.Height);
                 pictureBox.Refresh();
             }
         }
@@ -135,7 +137,10 @@ namespace UML_diagram_maker
 
         private void menuFileSaveAs_Click(object sender, EventArgs e)
         {
+            if (saveFileDialog2.ShowDialog() != DialogResult.OK)
+                return;
 
+            DiagramStorage.Save(_canvas.Diagram, saveFileDialog2.FileName);
         }
     }
 }

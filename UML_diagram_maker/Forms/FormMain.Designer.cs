@@ -41,6 +41,7 @@
             menuEditSelected = new ToolStripMenuItem();
             menuEditDeleteSelected = new ToolStripMenuItem();
             saveFileDialog1 = new SaveFileDialog();
+            saveFileDialog2 = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -121,14 +122,14 @@
             // menuFilePNG
             // 
             menuFilePNG.Name = "menuFilePNG";
-            menuFilePNG.Size = new Size(180, 22);
+            menuFilePNG.Size = new Size(121, 22);
             menuFilePNG.Text = "PNG...";
             menuFilePNG.Click += menuFilePNG_Click;
             // 
             // menuFileKod
             // 
             menuFileKod.Name = "menuFileKod";
-            menuFileKod.Size = new Size(180, 22);
+            menuFileKod.Size = new Size(121, 22);
             menuFileKod.Text = "C# kód...";
             menuFileKod.Click += menuFileKod_Click;
             // 
@@ -192,6 +193,11 @@
             saveFileDialog1.FileName = "diagram.png";
             saveFileDialog1.Filter = "PNG obrázek (*.png)|*.png";
             // 
+            // saveFileDialog2
+            // 
+            saveFileDialog2.FileName = "diagram.json";
+            saveFileDialog2.Filter = "UML diagram (*.json)|*.json";
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -232,5 +238,6 @@
         private ToolStripSeparator xdToolStripMenuItem;
         private ToolStripSeparator hiToolStripMenuItem;
         private SaveFileDialog saveFileDialog1;
+        private SaveFileDialog saveFileDialog2;
     }
 }
