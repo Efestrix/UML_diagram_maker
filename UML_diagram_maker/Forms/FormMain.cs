@@ -1,6 +1,7 @@
 using UML_diagram_maker.Models;
 using System.Drawing.Imaging;
 using UML_diagram_maker.Storage;
+using System.Text.Json;
 
 namespace UML_diagram_maker
 {
@@ -48,7 +49,27 @@ namespace UML_diagram_maker
         }
         private void menuFileOpen_Click(object sender, EventArgs e)
         {
+            if (openFileDialog1.ShowDialog() != DialogResult.OK)
+                return;
 
+            try
+            {
+                Diagram? loaded = DiagramStorage.Load(openFileDialog1.FileName);
+                if (loaded == null)
+                {
+                    MessageBox.Show("Soubor neobsahuje diagram.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                _canvas.LoadDiagram(loaded);
+                pictureBox.Refresh();
+            } catch (JsonException)
+            {
+                MessageBox.Show("Soubor není platný diagram.", "Chyba", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            } catch (IOException ex)
+            {
+                MessageBox.Show($"Soubor nejde otevřít: {ex.Message}", "Chyba", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
         private void menuFileSave_Click(object sender, EventArgs e)
         {

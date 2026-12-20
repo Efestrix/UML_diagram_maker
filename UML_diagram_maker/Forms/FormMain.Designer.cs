@@ -42,6 +42,7 @@
             menuEditDeleteSelected = new ToolStripMenuItem();
             saveFileDialog1 = new SaveFileDialog();
             saveFileDialog2 = new SaveFileDialog();
+            openFileDialog1 = new OpenFileDialog();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -198,6 +199,11 @@
             saveFileDialog2.FileName = "diagram.json";
             saveFileDialog2.Filter = "UML diagram (*.json)|*.json";
             // 
+            // openFileDialog1
+            // 
+            openFileDialog1.FileName = "openFileDialog1";
+            openFileDialog1.Filter = "UML diagram (*.json)|*.json";
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -239,5 +245,6 @@
         private ToolStripSeparator hiToolStripMenuItem;
         private SaveFileDialog saveFileDialog1;
         private SaveFileDialog saveFileDialog2;
+        private OpenFileDialog openFileDialog1;
     }
 }

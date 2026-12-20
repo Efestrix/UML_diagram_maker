@@ -39,6 +39,10 @@ namespace UML_diagram_maker.Models
             this.Height = 120;
         }
 
+        [JsonConstructor]
+        public UmlClass() : this(0, 0)
+        { }
+
         public void Move(int x, int y)
         {
             this.PositionX = x;

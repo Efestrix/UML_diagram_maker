@@ -152,5 +152,12 @@ namespace UML_diagram_maker
             this._diagram.Classes.Remove(SelectedClass);
             this.ClearSelection();
         }
+
+        public void LoadDiagram(Diagram loaded)
+        {
+            this.ClearSelection();
+            this._diagram.Classes.Clear();
+            this._diagram.Classes.AddRange(loaded.Classes);
+        }
     }
 }
