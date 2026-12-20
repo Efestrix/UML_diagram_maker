@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 using UML_diagram_maker.Enums;
 
@@ -10,7 +11,10 @@ namespace UML_diagram_maker.DataTypes
         public Visibilities Visibility { get; set; }
         public string Name { get; set; }
         public string Type { get; set; }
+        [Browsable(false)]
         public ICollection<string> Parameters { get; set; } = new List<string>();
+        [DisplayName("Parameters")]
+        public string ParametersText => string.Join(", ", Parameters);
         public bool IsStatic { get; set; } = false;
         public bool IsAbstract { get; set; } = false;
 
@@ -24,7 +28,7 @@ namespace UML_diagram_maker.DataTypes
 
         public override string? ToString()
         {
-            return $"{this.Visibility.NaZnamenko()} {Name}({string.Join(", ", Parameters)}): {Type}";
+            return $"{this.Visibility.NaZnamenko()} {Name}({ParametersText}): {Type}";
         }
     }
 }
