@@ -2,6 +2,7 @@
 using UML_diagram_maker.Enums;
 using UML_diagram_maker.Interaction;
 using UML_diagram_maker.Models;
+using UML_diagram_maker.Rendering;
 
 namespace UML_diagram_maker
 {
@@ -10,6 +11,7 @@ namespace UML_diagram_maker
         private readonly Diagram _diagram;
         private Selection? _selection;
         private UmlClass? _selectedClass;
+        private Relation? _relationClass;
         public UmlClass? SelectedClass => this._selectedClass;
         public Diagram Diagram => this._diagram;
 
@@ -18,6 +20,7 @@ namespace UML_diagram_maker
             this._diagram = new Diagram();
             this._selection = null;
             this._selectedClass = null;
+            this._relationClass = null;
 
             this.CreateSampleData();
         }
@@ -41,6 +44,7 @@ namespace UML_diagram_maker
             this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Private, "Hello", "string", new List<string>() { "gay", "world" }));
             this._diagram.Classes[0].Definition = Definitions.Abstract;
 
+
             this._diagram.Classes[1].Name = "Student";
             this._diagram.Classes[1].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "StudentId", "int"));
             this._diagram.Classes[1].Methods.Add(new Method(Visibilities.Public, "Enroll", "void", new List<string>()));
@@ -49,10 +53,20 @@ namespace UML_diagram_maker
             this._diagram.Classes[2].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "EmployeeId", "int"));
             this._diagram.Classes[2].Methods.Add(new Method(Visibilities.Public, "AssignGrade", "void", new List<string>()));
             this._diagram.Classes[2].Definition = Definitions.Interface;
+
+
+            Relation r = new Relation(this._diagram.Classes[0], this._diagram.Classes[1], RelationType.Composition);
+            r.SourceMulti = "*";
+            r.TargetMulti = "1";
+            this._diagram.Relations.Add(r);
+            
         }
 
         public void Draw(Graphics g)
         {
+            foreach (Relation relation in this._diagram.Relations)
+                RelationRenderer.Draw(g, relation);
+
             foreach (IDiagramElement element in this._diagram.Elements)
                 element.Draw(g);
         }
@@ -96,6 +110,7 @@ namespace UML_diagram_maker
 
             this._selection = null;
             this._selectedClass = null;
+
         }
 
         public void EndDrag()
@@ -111,6 +126,7 @@ namespace UML_diagram_maker
         public void Clear()
         {
             this._diagram.Classes.Clear();
+            this._diagram.Relations.Clear();
             this.ClearSelection();
         }
 
@@ -149,7 +165,8 @@ namespace UML_diagram_maker
             if (this.SelectedClass == null)
                 return;
 
-            this._diagram.Classes.Remove(SelectedClass);
+            this._diagram.Relations.RemoveAll(a => a.SourceId == this.SelectedClass.Id || a.TargetId == this.SelectedClass.Id);
+            this._diagram.Classes.Remove(this.SelectedClass);
             this.ClearSelection();
         }
 
@@ -157,7 +174,19 @@ namespace UML_diagram_maker
         {
             this.ClearSelection();
             this._diagram.Classes.Clear();
-            this._diagram.Classes.AddRange(loaded.Classes);
+            this._diagram.Relations.Clear();
+
+            foreach (UmlClass c in loaded.Classes)
+                this._diagram.Classes.Add(c);
+
+            foreach (Relation r in loaded.Relations)
+            {
+                r.Source = loaded.Classes.FirstOrDefault(c => c.Id == r.SourceId);
+                r.Target = loaded.Classes.FirstOrDefault(c => c.Id == r.TargetId);
+
+                if (r.Source != null && r.Target != null)
+                    this._diagram.Relations.Add(r);
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.Text.Json.Serialization;
+using UML_diagram_maker.DataTypes;
 
 namespace UML_diagram_maker.Models
 {
@@ -8,5 +9,7 @@ namespace UML_diagram_maker.Models
         [JsonIgnore]
 
         public IEnumerable<IDiagramElement> Elements => this.Classes;
+
+        public List<Relation> Relations { get; set; } = new List<Relation>();
     }
 }
