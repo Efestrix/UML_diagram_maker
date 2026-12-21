@@ -2,6 +2,7 @@ using UML_diagram_maker.Models;
 using System.Drawing.Imaging;
 using UML_diagram_maker.Storage;
 using System.Text.Json;
+using UML_diagram_maker.Forms;
 
 namespace UML_diagram_maker
 {
@@ -101,10 +102,13 @@ namespace UML_diagram_maker
             this.Close();
         }
 
+
+
         private void menuEditAddClass_Click(object sender, EventArgs e)
         {
             UmlClass umlClass = new UmlClass(0, 0);
             using FormClassEditor formEdit = new FormClassEditor(umlClass);
+            
             if (formEdit.ShowDialog() == DialogResult.OK)
             {
                 _canvas.AddClass(umlClass, pictureBox.Width, pictureBox.Height);
@@ -114,7 +118,15 @@ namespace UML_diagram_maker
 
         private void menuEditAddRelation_Click(object sender, EventArgs e)
         {
+            if (_canvas.Diagram.Classes.Count < 2)
+            {
+                MessageBox.Show("Nejdřív vytvoř aspoň dvě třídy.");
+                return;
+            }
 
+            using FormRelationEditor formRel = new FormRelationEditor(_canvas.Diagram);
+            if (formRel.ShowDialog() == DialogResult.OK)
+                pictureBox.Refresh();
         }
 
         private void menuEditSelected_Click(object sender, EventArgs e)

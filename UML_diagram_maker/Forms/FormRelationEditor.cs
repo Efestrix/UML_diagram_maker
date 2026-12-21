@@ -1,0 +1,91 @@
+﻿using System.ComponentModel;
+using UML_diagram_maker.DataTypes;
+using UML_diagram_maker.Enums;
+using UML_diagram_maker.Models;
+
+namespace UML_diagram_maker.Forms
+{
+    public partial class FormRelationEditor : Form
+    {
+        private readonly Diagram _diagram;
+        private readonly BindingList<Relation> _relations = new BindingList<Relation>();
+
+
+        public FormRelationEditor(Diagram diagram)
+        {
+            InitializeComponent();
+
+            this._diagram = diagram;
+            SetComponentValues();
+        }
+
+        private void SetComponentValues()
+        {
+            this.comboBoxFirstClass.DataSource = new List<UmlClass>(this._diagram.Classes);
+            this.comboBoxFirstClass.DisplayMember = "Name";
+            this.comboBoxSecondClass.DataSource = new List<UmlClass>(this._diagram.Classes);
+            this.comboBoxSecondClass.DisplayMember = "Name";
+
+            this.comboBoxRelDir.DataSource = Enum.GetValues<RelationType>();
+            this.comboBoxMultiA.SelectedIndex = 0;
+            this.comboBoxMultiB.SelectedIndex = 0;
+
+            foreach (Relation r in this._diagram.Relations)
+            {
+                Relation copy = new Relation(r.Source, r.Target, r.Type);
+                copy.Name = r.Name;
+                copy.SourceMulti = r.SourceMulti;
+                copy.TargetMulti = r.TargetMulti;
+                this._relations.Add(copy);
+            }
+
+            this.listBoxRel.DataSource = this._relations;
+        }
+        private void SetEntityValues()
+        {
+            this._diagram.Relations.Clear();
+            this._diagram.Relations.AddRange(this._relations);
+        }
+
+        private void buttonAddRel_Click(object sender, EventArgs e)
+        {
+            if (this.comboBoxFirstClass.SelectedItem is not UmlClass source ||
+                this.comboBoxSecondClass.SelectedItem is not UmlClass target ||
+                this.comboBoxRelDir.SelectedItem is not RelationType type)
+                return;
+
+            if (source == target)
+            {
+                MessageBox.Show("Vyber dvě různé třídy.");
+                return;
+            }
+
+            Relation relation = new Relation(source, target, type);
+            relation.Name = this.textBoxRelName.Text.Trim();
+            relation.SourceMulti = this.comboBoxMultiA.Text;
+            relation.TargetMulti = this.comboBoxMultiB.Text;
+            this._relations.Add(relation);
+        }
+
+        private void buttonRelUpdate_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonRelRem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void buttonOk_Click(object sender, EventArgs e)
+        {
+            SetEntityValues();
+            this.DialogResult = DialogResult.OK;
+        }
+    }
+}
