@@ -4,13 +4,12 @@ using System.Text;
 
 namespace UML_diagram_maker.Enums
 {
-    public enum Dependencies
+    public enum RelationType
     {
         Association,
-        Inheritance,
-        Realization,
-        Dependency,
+        DirectedAssociation,
         Aggregation,
-        Composition
+        Composition,
+        Generalization
     }
 }

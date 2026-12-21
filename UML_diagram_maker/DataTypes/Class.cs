@@ -9,6 +9,7 @@ namespace UML_diagram_maker.DataTypes
         // atributy => modifikator pristupu Nazev: typ {static}/{readOnly}
         // metody => modifikator pristupu Nazev(parametry): typ {static}
 
+        public Guid Id { get; set; } = Guid.NewGuid();
         public Definitions? Definition { get; set; }
         public string Name { get; set; }
         public ICollection<Attribute> Attributes { get; set; } = new List<Attribute>();
