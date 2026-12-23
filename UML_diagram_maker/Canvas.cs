@@ -11,7 +11,6 @@ namespace UML_diagram_maker
         private readonly Diagram _diagram;
         private Selection? _selection;
         private UmlClass? _selectedClass;
-        private Relation? _relationClass;
         public UmlClass? SelectedClass => this._selectedClass;
         public Diagram Diagram => this._diagram;
 
@@ -20,7 +19,6 @@ namespace UML_diagram_maker
             this._diagram = new Diagram();
             this._selection = null;
             this._selectedClass = null;
-            this._relationClass = null;
 
             this.CreateSampleData();
         }
@@ -103,7 +101,7 @@ namespace UML_diagram_maker
             this._selection.Move(x, y);
         }
 
-        private void ClearSelection()
+        public void ClearSelection()
         {
             if (this._selectedClass != null)
                 this._selectedClass.IsSelected = false;

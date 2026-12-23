@@ -69,12 +69,42 @@ namespace UML_diagram_maker.Forms
 
         private void buttonRelUpdate_Click(object sender, EventArgs e)
         {
+            if (this.listBoxRel.SelectedItem == null)
+                return;
 
+            if (this.comboBoxFirstClass.SelectedItem is not UmlClass source ||
+                this.comboBoxSecondClass.SelectedItem is not UmlClass target ||
+                this.comboBoxRelDir.SelectedItem is not RelationType type)
+                return;
+
+            if (source == target)
+            {
+                MessageBox.Show("Vyber dvě různé třídy.");
+                return;
+            }
+
+            Relation r = (Relation)this.listBoxRel.SelectedItem;
+
+            r.Name = this.textBoxRelName.Text.Trim();
+            r.Source = source;
+            r.SourceId = source.Id;
+            r.Target = target;
+            r.TargetId = target.Id;
+            r.Type = type;
+            r.SourceMulti = this.comboBoxMultiA.Text;
+            r.TargetMulti = this.comboBoxMultiB.Text;
+
+            _relations.ResetItem(_relations.IndexOf(r));
         }
 
         private void buttonRelRem_Click(object sender, EventArgs e)
         {
+            if (this.listBoxRel.SelectedItem == null)
+                return;
 
+            Relation selected = (Relation)this.listBoxRel.SelectedItem;
+
+            this._relations.Remove(selected);
         }
 
         private void buttonCancel_Click(object sender, EventArgs e)
@@ -86,6 +116,21 @@ namespace UML_diagram_maker.Forms
         {
             SetEntityValues();
             this.DialogResult = DialogResult.OK;
+        }
+
+        private void listBoxRel_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (this.listBoxRel.SelectedItem == null)
+                return;
+
+            Relation r = (Relation)this.listBoxRel.SelectedItem;
+
+            this.comboBoxFirstClass.SelectedItem = r.Source;
+            this.comboBoxSecondClass.SelectedItem = r.Target;
+            this.comboBoxMultiA.SelectedItem = r.SourceMulti;
+            this.comboBoxMultiB.SelectedItem = r.TargetMulti;
+            this.textBoxRelName.Text = r.Name;
+            this.comboBoxRelDir.Text = r.Type.ToString();
         }
     }
 }

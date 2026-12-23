@@ -35,7 +35,9 @@ namespace UML_diagram_maker.DataTypes
 
         public override string? ToString()
         {
-            return $"{Source?.Name} ({SourceMulti}) -> {Target?.Name} ({TargetMulti})  [{Type}]";
+            string name = string.IsNullOrWhiteSpace(Name) ? "" : $" : {Name}";
+
+            return $"{Source?.Name} ({SourceMulti}) -> {Target?.Name} ({TargetMulti})  [{Type}] {name}";
         }
     }
 }
