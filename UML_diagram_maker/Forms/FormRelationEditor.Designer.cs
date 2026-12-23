@@ -226,6 +226,7 @@
             listBoxRel.Name = "listBoxRel";
             listBoxRel.Size = new Size(526, 319);
             listBoxRel.TabIndex = 88;
+            listBoxRel.SelectedIndexChanged += listBoxRel_SelectedIndexChanged;
             // 
             // label3
             // 

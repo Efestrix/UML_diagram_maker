@@ -85,7 +85,7 @@ namespace UML_diagram_maker
             using Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
             using Graphics g = Graphics.FromImage(bitmap);
 
-            _canvas.Clear();
+            _canvas.ClearSelection();
             g.Clear(Color.White);
             _canvas.Draw(g);
 
