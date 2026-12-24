@@ -43,6 +43,7 @@
             saveFileDialog1 = new SaveFileDialog();
             saveFileDialog2 = new SaveFileDialog();
             openFileDialog1 = new OpenFileDialog();
+            saveFileDialog3 = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)pictureBox).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -123,14 +124,14 @@
             // menuFilePNG
             // 
             menuFilePNG.Name = "menuFilePNG";
-            menuFilePNG.Size = new Size(121, 22);
+            menuFilePNG.Size = new Size(180, 22);
             menuFilePNG.Text = "PNG...";
             menuFilePNG.Click += menuFilePNG_Click;
             // 
             // menuFileKod
             // 
             menuFileKod.Name = "menuFileKod";
-            menuFileKod.Size = new Size(121, 22);
+            menuFileKod.Size = new Size(180, 22);
             menuFileKod.Text = "C# kód...";
             menuFileKod.Click += menuFileKod_Click;
             // 
@@ -204,6 +205,11 @@
             openFileDialog1.FileName = "openFileDialog1";
             openFileDialog1.Filter = "UML diagram (*.json)|*.json";
             // 
+            // saveFileDialog3
+            // 
+            saveFileDialog3.FileName = "diagram.cs";
+            saveFileDialog3.Filter = "C# soubor (*.cs)|*.cs";
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -246,5 +252,6 @@
         private SaveFileDialog saveFileDialog1;
         private SaveFileDialog saveFileDialog2;
         private OpenFileDialog openFileDialog1;
+        private SaveFileDialog saveFileDialog3;
     }
 }
