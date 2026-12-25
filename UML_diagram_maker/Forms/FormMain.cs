@@ -3,6 +3,7 @@ using System.Drawing.Imaging;
 using UML_diagram_maker.Storage;
 using System.Text.Json;
 using UML_diagram_maker.Forms;
+using UML_diagram_maker.Generation;
 
 namespace UML_diagram_maker
 {
@@ -85,7 +86,7 @@ namespace UML_diagram_maker
             using Bitmap bitmap = new Bitmap(pictureBox.Width, pictureBox.Height);
             using Graphics g = Graphics.FromImage(bitmap);
 
-            _canvas.Clear();
+            _canvas.ClearSelection();
             g.Clear(Color.White);
             _canvas.Draw(g);
 
@@ -94,7 +95,11 @@ namespace UML_diagram_maker
 
         private void menuFileKod_Click(object sender, EventArgs e)
         {
+            if (saveFileDialog3.ShowDialog() != DialogResult.OK)
+                return;
 
+            string code = CodeGenerator.GenerateDiagram(_canvas.Diagram);
+            File.WriteAllText(saveFileDialog3.FileName, code);
         }
 
         private void menuFileExit_Click(object sender, EventArgs e)

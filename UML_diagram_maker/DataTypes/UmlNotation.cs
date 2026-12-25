@@ -14,7 +14,16 @@ namespace UML_diagram_maker.DataTypes
                 _ => ""
             };
         }
-
+        public static string ToKeyword(this Definitions? definition)
+        {
+            return definition switch
+            {
+                Definitions.Abstract => "abstract class",
+                Definitions.Interface => "interface",
+                Definitions.Enum => "enum",
+                _ => "class"
+            };
+        }
 
         public static string NaZnamenko(this Visibilities visibility)
         {
@@ -40,7 +49,7 @@ namespace UML_diagram_maker.DataTypes
             };
         }
 
-        public static int VisibilityToIndex(Visibilities visibility)
+        public static int VisibilityToIndex(this Visibilities visibility)
         {
             return visibility switch
             {
@@ -51,5 +60,19 @@ namespace UML_diagram_maker.DataTypes
                 _ => 0
             };
         }
+
+        public static string ToKeyword(this Visibilities visibility)
+        {
+            return visibility switch
+            {
+                Visibilities.Public => "public",
+                Visibilities.Private => "private",
+                Visibilities.Protected => "protected",
+                Visibilities.Internal => "internal",
+                _ => "public"
+            };
+        }
+
+        
     }
 }

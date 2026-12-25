@@ -1,26 +1,135 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net.Http.Headers;
 using System.Text;
 using UML_diagram_maker.DataTypes;
+using UML_diagram_maker.Enums;
+using UML_diagram_maker.Models;
 
 namespace UML_diagram_maker.Rendering
 {
     public static class RelationRenderer
     {
+        private static readonly Font DefaultFont = new Font("Arial", 10);
+        private static readonly StringFormat CenterFormat = new StringFormat
+        {
+            Alignment = StringAlignment.Center,
+            LineAlignment = StringAlignment.Center
+        };
+
         public static void Draw(Graphics g, Relation relation)
         {
             if (relation.Source == null || relation.Target == null)
                 return;
 
-            int sourceX = relation.Source.PositionX + relation.Source.Width / 2;
-            int sourceY = relation.Source.PositionY + relation.Source.Height / 2;
-            int targetX = relation.Target.PositionX + relation.Target.Width / 2;
-            int targetY = relation.Target.PositionY + relation.Target.Height / 2;
-
-            Point sourcePoint = new Point(sourceX, sourceY);
-            Point targetPoint = new Point(targetX, targetY);
+            PointF sourcePoint = GetEdgePoint(relation.Source, relation.Target);
+            PointF targetPoint = GetEdgePoint(relation.Target, relation.Source);
 
             g.DrawLine(Pens.Black, sourcePoint, targetPoint);
+            DrawMarker(g, sourcePoint, targetPoint, relation.Type);
+            DrawLabels(g, sourcePoint, targetPoint, relation);
+        }
+
+        private static PointF GetEdgePoint(UmlClass from, UmlClass to)
+        {
+            float centerX = from.PositionX + from.Width / 2F;
+            float centerY = from.PositionY + from.Height / 2F;
+            float dx = to.PositionX + to.Width / 2F - centerX;
+            float dy = to.PositionY + to.Height / 2F - centerY;
+
+            if (dx == 0 && dy == 0)
+                return new PointF(centerX, centerY);
+
+            float scale = Math.Min(from.Width / 2F / Math.Abs(dx),
+                                   from.Height / 2F / Math.Abs(dy));
+
+            return new PointF(centerX + dx * scale, centerY + dy * scale);
+        }
+
+        private static void DrawMarker(Graphics g, PointF source, PointF tip, RelationType type)
+        {
+            const float L = 14;
+            const float W = 7;
+
+            float dx = source.X - tip.X;
+            float dy = source.Y - tip.Y;
+            
+            float length = MathF.Sqrt(dx * dx + dy * dy);
+
+            if (length == 0)
+                return;
+
+            // po čáře, od špičky k Source
+            float ux = dx / length;
+            float uy = dy / length;
+
+            // do strany
+            float px = -uy;
+            float py = ux;
+
+            PointF X = new PointF(tip.X, tip.Y);
+            PointF B = new PointF(tip.X + ux * L, tip.Y + uy * L);
+            PointF A = new PointF(B.X + px * W, B.Y + py * W);
+            PointF C = new PointF(B.X - px * W, B.Y - py * W);
+            PointF D = new PointF(tip.X + ux * 2 * L, tip.Y + uy * 2 * L);
+
+            PointF[] triangle = { tip, A, C };
+            PointF[] diamond = { tip, A, D, C };
+
+            switch (type)
+            {
+                case RelationType.DirectedAssociation:
+                    g.DrawLine(Pens.Black, A, X);
+                    g.DrawLine(Pens.Black, C, X);
+                    break;
+
+                case RelationType.Generalization:
+                    g.FillPolygon(Brushes.White, triangle);
+                    g.DrawPolygon(Pens.Black, triangle);
+                    break;
+
+                case RelationType.Aggregation:
+                    g.FillPolygon(Brushes.White, diamond);
+                    g.DrawPolygon(Pens.Black, diamond);
+                    break;
+
+                case RelationType.Composition:
+                    g.FillPolygon(Brushes.Black, diamond);
+                    break;
+                    
+            }
+        }
+        private static void DrawLabels(Graphics g, PointF source, PointF target, Relation relation)
+        {
+            float dx = source.X - target.X; 
+            float dy = source.Y - target.Y;
+            float length = MathF.Sqrt(dx * dx + dy * dy);
+
+            if (length == 0)
+                return;
+
+            float ux = dx / length;
+            float uy = dy / length;
+            float px = -uy;
+            float py = ux;
+
+            if (relation.Type != RelationType.Generalization)
+            {
+                g.DrawString(relation.SourceMulti, DefaultFont, Brushes.Black,
+                target.X + ux * 20 + px * 20,
+                target.Y + uy * 20 + py * 20,
+                CenterFormat);
+
+                g.DrawString(relation.SourceMulti, DefaultFont, Brushes.Black,
+                    target.X + ux * 20 + px * 20,
+                    target.Y + uy * 20 + py * 20,
+                    CenterFormat);
+            }
+
+            g.DrawString(relation.Name, DefaultFont, Brushes.Black,
+                (source.X + target.X) / 2 + px * 20,
+                (source.Y + target.Y) / 2 + py * 20,
+                CenterFormat);
         }
     }
 }
