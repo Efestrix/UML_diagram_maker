@@ -193,6 +193,7 @@
             // 
             // comboBoxMultiA
             // 
+            comboBoxMultiA.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxMultiA.FormattingEnabled = true;
             comboBoxMultiA.Items.AddRange(new object[] { "1", "*", "0..1", "1..*", "0..*" });
             comboBoxMultiA.Location = new Point(102, 245);
@@ -202,6 +203,7 @@
             // 
             // comboBoxMultiB
             // 
+            comboBoxMultiB.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxMultiB.FormattingEnabled = true;
             comboBoxMultiB.Items.AddRange(new object[] { "1", "*", "0..1", "1..*", "0..*" });
             comboBoxMultiB.Location = new Point(387, 245);
