@@ -37,9 +37,9 @@ namespace UML_diagram_maker
             this._diagram.Classes[0].Name = "Person";
             this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Public, "Name", "string"));
             this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Protected, "Age", "int"));
-            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Internal, "Age", "int"));
+            this._diagram.Classes[0].Attributes.Add(new DataTypes.Attribute(Visibilities.Internal, "Height", "int"));
             this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Public, "Greet", "void", new List<string>()));
-            this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Private, "Hello", "string", new List<string>() { "gay", "world" }));
+            this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Private, "Hello", "string", new List<string>() { "string name", "string world" }));
             this._diagram.Classes[0].Definition = Definitions.Abstract;
 
 

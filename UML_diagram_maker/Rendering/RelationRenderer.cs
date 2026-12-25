@@ -22,20 +22,20 @@ namespace UML_diagram_maker.Rendering
             if (relation.Source == null || relation.Target == null)
                 return;
 
-            PointF sourcePoint = GetEdgePoint(relation.Source, relation.Target);
-            PointF targetPoint = GetEdgePoint(relation.Target, relation.Source);
+            PointF sourcePoint = GetEdgePoint(relation.Source, GetCenter(relation.Target));
+            PointF targetPoint = GetEdgePoint(relation.Target, GetCenter(relation.Source));
 
             g.DrawLine(Pens.Black, sourcePoint, targetPoint);
             DrawMarker(g, sourcePoint, targetPoint, relation.Type);
             DrawLabels(g, sourcePoint, targetPoint, relation);
         }
 
-        private static PointF GetEdgePoint(UmlClass from, UmlClass to)
+        private static PointF GetEdgePoint(UmlClass from, PointF to)
         {
             float centerX = from.PositionX + from.Width / 2F;
             float centerY = from.PositionY + from.Height / 2F;
-            float dx = to.PositionX + to.Width / 2F - centerX;
-            float dy = to.PositionY + to.Height / 2F - centerY;
+            float dx = to.X -centerX;
+            float dy = to.Y - centerY;
 
             if (dx == 0 && dy == 0)
                 return new PointF(centerX, centerY);
@@ -116,11 +116,11 @@ namespace UML_diagram_maker.Rendering
             if (relation.Type != RelationType.Generalization)
             {
                 g.DrawString(relation.SourceMulti, DefaultFont, Brushes.Black,
-                target.X + ux * 20 + px * 20,
-                target.Y + uy * 20 + py * 20,
+                source.X + ux * 20 + px * 20,
+                source.Y + uy * 20 + py * 20,
                 CenterFormat);
 
-                g.DrawString(relation.SourceMulti, DefaultFont, Brushes.Black,
+                g.DrawString(relation.TargetMulti, DefaultFont, Brushes.Black,
                     target.X + ux * 20 + px * 20,
                     target.Y + uy * 20 + py * 20,
                     CenterFormat);
@@ -130,6 +130,11 @@ namespace UML_diagram_maker.Rendering
                 (source.X + target.X) / 2 + px * 20,
                 (source.Y + target.Y) / 2 + py * 20,
                 CenterFormat);
+        }
+
+        private static PointF GetCenter(UmlClass c)
+        {
+            return new PointF(c.PositionX + c.Width / 2F, c.PositionY + c.Height / 2F);
         }
     }
 }
