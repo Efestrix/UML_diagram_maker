@@ -10,6 +10,7 @@ namespace UML_diagram_maker
     public partial class FormMain : Form
     {
         private Canvas _canvas;
+        private string? _currentFilePath = null;
 
         public FormMain()
         {
@@ -47,6 +48,7 @@ namespace UML_diagram_maker
         private void menuFileNew_Click(object sender, EventArgs e)
         {
             _canvas.Clear();
+            _currentFilePath = null;
             pictureBox.Refresh();
         }
         private void menuFileOpen_Click(object sender, EventArgs e)
@@ -64,6 +66,7 @@ namespace UML_diagram_maker
                 }
 
                 _canvas.LoadDiagram(loaded);
+                _currentFilePath = openFileDialog1.FileName;
                 pictureBox.Refresh();
             } catch (JsonException)
             {
@@ -75,7 +78,13 @@ namespace UML_diagram_maker
         }
         private void menuFileSave_Click(object sender, EventArgs e)
         {
+            if (_currentFilePath == null)
+            {
+                menuFileSaveAs_Click(sender, e);
+                return;
+            }
 
+            DiagramStorage.Save(_canvas.Diagram, _currentFilePath);
         }
 
         private void menuFilePNG_Click(object sender, EventArgs e)
@@ -179,6 +188,7 @@ namespace UML_diagram_maker
                 return;
 
             DiagramStorage.Save(_canvas.Diagram, saveFileDialog2.FileName);
+            _currentFilePath = saveFileDialog2.FileName;
         }
     }
 }
