@@ -21,6 +21,7 @@ namespace UML_diagram_maker.DataTypes
         public string Name { get; set; } = "";
         public string SourceMulti { get; set; } = "1";
         public string TargetMulti { get; set; } = "1";
+        public List<Point> Points { get; set; } = new List<Point>();
 
         public Relation() { }
 
