@@ -57,6 +57,9 @@ namespace UML_diagram_maker
             r.SourceMulti = "*";
             r.TargetMulti = "1";
             this._diagram.Relations.Add(r);
+
+            r.Points.Add(new Point(100, 350));
+            r.Points.Add(new Point(300, 350));
             
         }
 

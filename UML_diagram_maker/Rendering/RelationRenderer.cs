@@ -22,11 +22,28 @@ namespace UML_diagram_maker.Rendering
             if (relation.Source == null || relation.Target == null)
                 return;
 
-            PointF sourcePoint = GetEdgePoint(relation.Source, GetCenter(relation.Target));
-            PointF targetPoint = GetEdgePoint(relation.Target, GetCenter(relation.Source));
+            List<Point> points = relation.Points;
 
-            g.DrawLine(Pens.Black, sourcePoint, targetPoint);
-            DrawMarker(g, sourcePoint, targetPoint, relation.Type);
+            PointF sourceAim = points.Count > 0 ? points[0] : GetCenter(relation.Target);
+            PointF targetAim = points.Count > 0 ? points[points.Count - 1] : GetCenter(relation.Source);
+
+            PointF sourcePoint = GetEdgePoint(relation.Source, sourceAim);
+            PointF targetPoint = GetEdgePoint(relation.Target, targetAim);
+
+            List<PointF> path = new List<PointF>();
+
+            // přidávání pointů
+
+            path.Add(sourcePoint);
+            
+            foreach (Point p in points)
+                path.Add(p);
+
+            path.Add(targetPoint);
+
+            // g.DrawLine(Pens.Black, sourcePoint, targetPoint);
+            g.DrawLines(Pens.Black, path.ToArray());
+            DrawMarker(g, path[path.Count - 2], targetPoint, relation.Type);
             DrawLabels(g, sourcePoint, targetPoint, relation);
         }
 
@@ -116,8 +133,8 @@ namespace UML_diagram_maker.Rendering
             if (relation.Type != RelationType.Generalization)
             {
                 g.DrawString(relation.SourceMulti, DefaultFont, Brushes.Black,
-                source.X + ux * 20 + px * 20,
-                source.Y + uy * 20 + py * 20,
+                source.X - ux * 20 + px * 20,
+                source.Y - uy * 20 + py * 20,
                 CenterFormat);
 
                 g.DrawString(relation.TargetMulti, DefaultFont, Brushes.Black,
