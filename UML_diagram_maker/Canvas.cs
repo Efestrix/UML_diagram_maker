@@ -94,6 +94,18 @@ namespace UML_diagram_maker
                 this.BringToFront(umlClass);
                 return;
             }
+
+            foreach (Relation r in this._diagram.Relations)
+            {
+                for (int i = 0; i < r.Points.Count; i++)
+                {
+                    if (IsNear(r.Points[i], x, y))
+                    {
+                        this._selection = new PointSelection(r, i);
+                        return;
+                    }
+                }
+            }
         }
 
         public void Move(int x, int y)
@@ -188,6 +200,11 @@ namespace UML_diagram_maker
                 if (r.Source != null && r.Target != null)
                     this._diagram.Relations.Add(r);
             }
+        }
+
+        private static bool IsNear(Point p, int x, int y)
+        {
+            return Math.Abs(p.X - x) <= 6 && Math.Abs(p.Y - y) <= 6;
         }
     }
 }

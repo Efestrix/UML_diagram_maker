@@ -37,11 +37,14 @@ namespace UML_diagram_maker.Rendering
             path.Add(sourcePoint);
             
             foreach (Point p in points)
+            {
                 path.Add(p);
+                g.FillEllipse(Brushes.Black, p.X - 4, p.Y - 4, 8, 8);
+            }
+                
 
             path.Add(targetPoint);
 
-            // g.DrawLine(Pens.Black, sourcePoint, targetPoint);
             g.DrawLines(Pens.Black, path.ToArray());
             DrawMarker(g, path[path.Count - 2], targetPoint, relation.Type);
             DrawLabels(g, sourcePoint, targetPoint, relation);
