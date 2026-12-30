@@ -17,7 +17,7 @@ namespace UML_diagram_maker.Rendering
             LineAlignment = StringAlignment.Center
         };
 
-        public static void Draw(Graphics g, Relation relation)
+        public static void Draw(Graphics g, Relation relation, bool showPoints)
         {
             if (relation.Source == null || relation.Target == null)
                 return;
@@ -29,7 +29,10 @@ namespace UML_diagram_maker.Rendering
 
             foreach (Point p  in relation.Points)
             {
-                g.FillEllipse(Brushes.Black, p.X - 4, p.Y - 4, 8, 8);
+                if (showPoints)
+                {
+                    g.FillEllipse(Brushes.Black, p.X - 4, p.Y - 4, 8, 8);
+                }
             }
             
 
@@ -109,35 +112,15 @@ namespace UML_diagram_maker.Rendering
         }
         private static void DrawLabels(Graphics g, PointF source, PointF target, Relation relation)
         {
-            float dx = source.X - target.X; 
-            float dy = source.Y - target.Y;
-            float length = MathF.Sqrt(dx * dx + dy * dy);
-
-            if (length == 0)
-                return;
-
-            float ux = dx / length;
-            float uy = dy / length;
-            float px = -uy;
-            float py = ux;
+            List<PointF> path = GetPath(relation);
 
             if (relation.Type != RelationType.Generalization)
             {
-                g.DrawString(relation.SourceMulti, DefaultFont, Brushes.Black,
-                source.X - ux * 20 + px * 20,
-                source.Y - uy * 20 + py * 20,
-                CenterFormat);
-
-                g.DrawString(relation.TargetMulti, DefaultFont, Brushes.Black,
-                    target.X + ux * 20 + px * 20,
-                    target.Y + uy * 20 + py * 20,
-                    CenterFormat);
+                DrawEndLabel(g, relation.SourceMulti, path[0], path[1]);
+                DrawEndLabel(g, relation.TargetMulti, path[path.Count - 1], path[path.Count - 2]);
             }
 
-            g.DrawString(relation.Name, DefaultFont, Brushes.Black,
-                (source.X + target.X) / 2 + px * 20,
-                (source.Y + target.Y) / 2 + py * 20,
-                CenterFormat);
+            DrawName(g, path, relation.Name);
         }
 
         private static PointF GetCenter(UmlClass c)
@@ -173,5 +156,60 @@ namespace UML_diagram_maker.Rendering
 
             return path;
         }
+
+        private static void DrawEndLabel(Graphics g, string text, PointF end, PointF next)
+        {
+            float dx = next.X - end.X;
+            float dy = next.Y - end.Y;
+            float length = MathF.Sqrt(dx * dx + dy * dy);
+
+            if (length == 0)
+                return;
+
+            float ux = dx / length;
+            float uy = dy / length;
+
+            g.DrawString(text, DefaultFont, Brushes.Black,
+                end.X + ux * 20 - uy * 20,
+                end.Y + uy * 20 + ux * 20,
+                CenterFormat);
+        }
+
+        private static void DrawName(Graphics g, List<PointF> path, string name)
+        {
+            float total = 0;
+
+            for (int i = 0; i < path.Count - 1; i++)
+                total += Distance(path[i], path[i + 1]);
+
+            float remaining = total / 2;
+
+            for (int i = 0; i < path.Count - 1; i++)
+            {
+                PointF a = path[i];
+                PointF b = path[i + 1];
+                float length = Distance(a, b);
+
+                if (length > 0 && remaining <= length)
+                {
+                    float t = remaining / length;
+                    float ux = (b.X - a.X) / length;
+                    float uy = (b.Y - a.Y) / length;
+
+                    g.DrawString(name, DefaultFont, Brushes.Black,
+                        a.X + (b.X - a.X) * t - uy * 20,
+                        a.Y + (b.Y - a.Y) * t + ux * 20,
+                        CenterFormat);
+                    return;
+                }
+
+                remaining -= length;
+            }
+        }
+
+        private static float Distance(PointF a, PointF b)
+        {
+            return MathF.Sqrt((float)(Math.Pow((b.X - a.X), 2) + Math.Pow((b.Y - a.Y), 2)));
+        } 
     }
 }

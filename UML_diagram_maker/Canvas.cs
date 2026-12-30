@@ -41,6 +41,7 @@ namespace UML_diagram_maker
             this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Public, "Greet", "void", new List<string>()));
             this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Private, "Hello", "string", new List<string>() { "string name", "string world" }));
             this._diagram.Classes[0].Definition = Definitions.Abstract;
+            this._diagram.Classes[0].Resize(160, 180);
 
 
             this._diagram.Classes[1].Name = "Student";
@@ -63,10 +64,10 @@ namespace UML_diagram_maker
             
         }
 
-        public void Draw(Graphics g)
+        public void Draw(Graphics g, bool showPoints = true)
         {
             foreach (Relation relation in this._diagram.Relations)
-                RelationRenderer.Draw(g, relation);
+                RelationRenderer.Draw(g, relation, showPoints);
 
             foreach (IDiagramElement element in this._diagram.Elements)
                 element.Draw(g);

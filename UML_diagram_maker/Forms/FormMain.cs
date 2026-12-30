@@ -106,7 +106,7 @@ namespace UML_diagram_maker
 
             _canvas.ClearSelection();
             g.Clear(Color.White);
-            _canvas.Draw(g);
+            _canvas.Draw(g, false);
 
             bitmap.Save(saveFileDialog1.FileName, ImageFormat.Png);
         }
@@ -202,7 +202,7 @@ namespace UML_diagram_maker
 
         private void pictureBox_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (e.Button != MouseButtons.Left) 
+            if (e.Button != MouseButtons.Left)
                 return;
 
             _canvas.AddPoint(e.X, e.Y);
