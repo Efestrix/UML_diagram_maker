@@ -37,6 +37,7 @@ namespace UML_diagram_maker.Forms
                 copy.SourceMulti = r.SourceMulti;
                 copy.TargetMulti = r.TargetMulti;
                 this._relations.Add(copy);
+                copy.Points = new List<Point>(r.Points);
             }
 
             this.listBoxRel.DataSource = this._relations;

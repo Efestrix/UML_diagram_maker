@@ -41,6 +41,7 @@ namespace UML_diagram_maker
             this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Public, "Greet", "void", new List<string>()));
             this._diagram.Classes[0].Methods.Add(new Method(Visibilities.Private, "Hello", "string", new List<string>() { "string name", "string world" }));
             this._diagram.Classes[0].Definition = Definitions.Abstract;
+            this._diagram.Classes[0].Resize(160, 180);
 
 
             this._diagram.Classes[1].Name = "Student";
@@ -57,13 +58,16 @@ namespace UML_diagram_maker
             r.SourceMulti = "*";
             r.TargetMulti = "1";
             this._diagram.Relations.Add(r);
+
+            r.Points.Add(new Point(100, 350));
+            r.Points.Add(new Point(300, 350));
             
         }
 
-        public void Draw(Graphics g)
+        public void Draw(Graphics g, bool showPoints = true)
         {
             foreach (Relation relation in this._diagram.Relations)
-                RelationRenderer.Draw(g, relation);
+                RelationRenderer.Draw(g, relation, showPoints);
 
             foreach (IDiagramElement element in this._diagram.Elements)
                 element.Draw(g);
@@ -90,6 +94,18 @@ namespace UML_diagram_maker
                 umlClass.IsSelected = true;
                 this.BringToFront(umlClass);
                 return;
+            }
+
+            foreach (Relation r in this._diagram.Relations)
+            {
+                for (int i = 0; i < r.Points.Count; i++)
+                {
+                    if (IsNear(r.Points[i], x, y))
+                    {
+                        this._selection = new PointSelection(r, i);
+                        return;
+                    }
+                }
             }
         }
 
@@ -186,5 +202,63 @@ namespace UML_diagram_maker
                     this._diagram.Relations.Add(r);
             }
         }
+        public void AddPoint(int x, int y)
+        {
+            if (_selection != null)
+                return;
+
+            foreach (Relation r in _diagram.Relations)
+            {
+                List<PointF> path = RelationRenderer.GetPath(r);
+
+                for (int i = 0; i < path.Count - 1; i++)
+                {
+                    if (DistanceToSegment(path[i], path[i + 1], x, y) <= 6)
+                    {
+                        r.Points.Insert(i, new Point(x, y));
+                        return;
+                    }
+                }
+            }
+        }
+
+        public void RemovePoint(int x, int y)
+        {
+            foreach (Relation r in _diagram.Relations)
+            {
+                List<Point> points = r.Points;
+
+                for (int i = 0; i < points.Count; i++)
+                {
+                    if (IsNear(points[i], x, y))
+                    {
+                        points.RemoveAt(i);
+                        return;
+                    }
+                }
+            }
+        }
+
+        private static bool IsNear(Point p, int x, int y)
+        {
+            return Math.Abs(p.X - x) <= 6 && Math.Abs(p.Y - y) <= 6;
+        }
+
+        private static float DistanceToSegment(PointF a, PointF b, int x, int y)
+        {
+            float dx = b.X - a.X;
+            float dy = b.Y - a.Y;
+            float lengthSquared = dx * dx + dy * dy;
+
+            // jak daleko po úsečce leží nejbližší místo: 0 = a, 1 = b
+            float t = lengthSquared == 0 ? 0 : ((x - a.X) * dx + (y - a.Y) * dy) / lengthSquared;
+            t = Math.Clamp(t, 0, 1);
+
+            float nearX = a.X + t * dx;
+            float nearY = a.Y + t * dy;
+
+            return MathF.Sqrt((x - nearX) * (x - nearX) + (y - nearY) * (y - nearY));
+        }
+        
     }
 }

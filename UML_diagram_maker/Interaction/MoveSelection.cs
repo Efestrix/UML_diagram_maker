@@ -2,7 +2,7 @@
 
 namespace UML_diagram_maker.Interaction
 {
-    public class MoveSelection : Selection
+    public class MoveSelection : ClassSelection
     {
         public MoveSelection(UmlClass umlClass, int rx, int ry)
             : base(umlClass, rx, ry)

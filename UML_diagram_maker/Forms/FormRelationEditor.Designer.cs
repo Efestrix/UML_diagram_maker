@@ -174,6 +174,7 @@
             // 
             // comboBoxRelDir
             // 
+            comboBoxRelDir.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxRelDir.FormattingEnabled = true;
             comboBoxRelDir.Items.AddRange(new object[] { "unidirectional", "bidirectional", "unspecified", "self/reflexive" });
             comboBoxRelDir.Location = new Point(387, 177);

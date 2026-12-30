@@ -28,6 +28,13 @@ namespace UML_diagram_maker
 
         private void pictureBox_MouseDown(object sender, MouseEventArgs e)
         {
+            if (e.Button == MouseButtons.Right)
+            {
+                _canvas.RemovePoint(e.X, e.Y);
+                pictureBox.Refresh();
+                return;
+            }
+
             _canvas.Select(e.X, e.Y);
             pictureBox.Refresh();
         }
@@ -68,10 +75,12 @@ namespace UML_diagram_maker
                 _canvas.LoadDiagram(loaded);
                 _currentFilePath = openFileDialog1.FileName;
                 pictureBox.Refresh();
-            } catch (JsonException)
+            }
+            catch (JsonException)
             {
                 MessageBox.Show("Soubor není platný diagram.", "Chyba", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            } catch (IOException ex)
+            }
+            catch (IOException ex)
             {
                 MessageBox.Show($"Soubor nejde otevřít: {ex.Message}", "Chyba", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -97,7 +106,7 @@ namespace UML_diagram_maker
 
             _canvas.ClearSelection();
             g.Clear(Color.White);
-            _canvas.Draw(g);
+            _canvas.Draw(g, false);
 
             bitmap.Save(saveFileDialog1.FileName, ImageFormat.Png);
         }
@@ -122,7 +131,7 @@ namespace UML_diagram_maker
         {
             UmlClass umlClass = new UmlClass(0, 0);
             using FormClassEditor formEdit = new FormClassEditor(umlClass);
-            
+
             if (formEdit.ShowDialog() == DialogResult.OK)
             {
                 _canvas.AddClass(umlClass, pictureBox.Width, pictureBox.Height);
@@ -189,6 +198,15 @@ namespace UML_diagram_maker
 
             DiagramStorage.Save(_canvas.Diagram, saveFileDialog2.FileName);
             _currentFilePath = saveFileDialog2.FileName;
+        }
+
+        private void pictureBox_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left)
+                return;
+
+            _canvas.AddPoint(e.X, e.Y);
+            pictureBox.Refresh();
         }
     }
 }
