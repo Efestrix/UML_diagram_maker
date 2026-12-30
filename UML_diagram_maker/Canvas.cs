@@ -201,10 +201,46 @@ namespace UML_diagram_maker
                     this._diagram.Relations.Add(r);
             }
         }
+        public void AddPoint(int x, int y)
+        {
+            if (_selection != null)
+                return;
+
+            foreach (Relation r in _diagram.Relations)
+            {
+                List<PointF> path = RelationRenderer.GetPath(r);
+
+                for (int i = 0; i < path.Count - 1; i++)
+                {
+                    if (DistanceToSegment(path[i], path[i + 1], x, y) <= 6)
+                    {
+                        r.Points.Insert(i, new Point(x, y));
+                        return;
+                    }
+                }
+            }
+        }
 
         private static bool IsNear(Point p, int x, int y)
         {
             return Math.Abs(p.X - x) <= 6 && Math.Abs(p.Y - y) <= 6;
         }
+
+        private static float DistanceToSegment(PointF a, PointF b, int x, int y)
+        {
+            float dx = b.X - a.X;
+            float dy = b.Y - a.Y;
+            float lengthSquared = dx * dx + dy * dy;
+
+            // jak daleko po úsečce leží nejbližší místo: 0 = a, 1 = b
+            float t = lengthSquared == 0 ? 0 : ((x - a.X) * dx + (y - a.Y) * dy) / lengthSquared;
+            t = Math.Clamp(t, 0, 1);
+
+            float nearX = a.X + t * dx;
+            float nearY = a.Y + t * dy;
+
+            return MathF.Sqrt((x - nearX) * (x - nearX) + (y - nearY) * (y - nearY));
+        }
+        
     }
 }

@@ -22,28 +22,16 @@ namespace UML_diagram_maker.Rendering
             if (relation.Source == null || relation.Target == null)
                 return;
 
-            List<Point> points = relation.Points;
+            List<PointF> path = GetPath(relation);
 
-            PointF sourceAim = points.Count > 0 ? points[0] : GetCenter(relation.Target);
-            PointF targetAim = points.Count > 0 ? points[points.Count - 1] : GetCenter(relation.Source);
+            PointF sourcePoint = path[0];
+            PointF targetPoint = path[path.Count - 1];
 
-            PointF sourcePoint = GetEdgePoint(relation.Source, sourceAim);
-            PointF targetPoint = GetEdgePoint(relation.Target, targetAim);
-
-            List<PointF> path = new List<PointF>();
-
-            // přidávání pointů
-
-            path.Add(sourcePoint);
-            
-            foreach (Point p in points)
+            foreach (Point p  in relation.Points)
             {
-                path.Add(p);
                 g.FillEllipse(Brushes.Black, p.X - 4, p.Y - 4, 8, 8);
             }
-                
-
-            path.Add(targetPoint);
+            
 
             g.DrawLines(Pens.Black, path.ToArray());
             DrawMarker(g, path[path.Count - 2], targetPoint, relation.Type);
@@ -155,6 +143,35 @@ namespace UML_diagram_maker.Rendering
         private static PointF GetCenter(UmlClass c)
         {
             return new PointF(c.PositionX + c.Width / 2F, c.PositionY + c.Height / 2F);
+        }
+
+        public static List<PointF> GetPath(Relation r)
+        {
+            if (r.Source == null || r.Target == null)
+                throw new ArgumentNullException(nameof(r));
+
+            List<Point> points = r.Points;
+
+            PointF sourceAim = points.Count > 0 ? points[0] : GetCenter(r.Target);
+            PointF targetAim = points.Count > 0 ? points[points.Count - 1] : GetCenter(r.Source);
+
+            PointF sourcePoint = GetEdgePoint(r.Source, sourceAim);
+            PointF targetPoint = GetEdgePoint(r.Target, targetAim);
+
+            List<PointF> path = new List<PointF>();
+
+            // přidávání pointů
+
+            path.Add(sourcePoint);
+
+            foreach (Point p in points)
+            {
+                path.Add(p);
+            }
+
+            path.Add(targetPoint);
+
+            return path;
         }
     }
 }

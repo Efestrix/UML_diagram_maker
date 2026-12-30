@@ -68,10 +68,12 @@ namespace UML_diagram_maker
                 _canvas.LoadDiagram(loaded);
                 _currentFilePath = openFileDialog1.FileName;
                 pictureBox.Refresh();
-            } catch (JsonException)
+            }
+            catch (JsonException)
             {
                 MessageBox.Show("Soubor není platný diagram.", "Chyba", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            } catch (IOException ex)
+            }
+            catch (IOException ex)
             {
                 MessageBox.Show($"Soubor nejde otevřít: {ex.Message}", "Chyba", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -122,7 +124,7 @@ namespace UML_diagram_maker
         {
             UmlClass umlClass = new UmlClass(0, 0);
             using FormClassEditor formEdit = new FormClassEditor(umlClass);
-            
+
             if (formEdit.ShowDialog() == DialogResult.OK)
             {
                 _canvas.AddClass(umlClass, pictureBox.Width, pictureBox.Height);
@@ -189,6 +191,12 @@ namespace UML_diagram_maker
 
             DiagramStorage.Save(_canvas.Diagram, saveFileDialog2.FileName);
             _currentFilePath = saveFileDialog2.FileName;
+        }
+
+        private void pictureBox_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            _canvas.AddPoint(e.X, e.Y);
+            pictureBox.Refresh();
         }
     }
 }

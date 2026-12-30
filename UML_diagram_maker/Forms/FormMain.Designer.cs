@@ -58,6 +58,7 @@
             pictureBox.TabIndex = 0;
             pictureBox.TabStop = false;
             pictureBox.Paint += pictureBox_Paint;
+            pictureBox.MouseDoubleClick += pictureBox_MouseDoubleClick;
             pictureBox.MouseDown += pictureBox_MouseDown;
             pictureBox.MouseMove += pictureBox_MouseMove;
             pictureBox.MouseUp += pictureBox_MouseUp;
@@ -82,7 +83,7 @@
             // 
             menuFileNew.Name = "menuFileNew";
             menuFileNew.ShortcutKeys = Keys.Control | Keys.N;
-            menuFileNew.Size = new Size(180, 22);
+            menuFileNew.Size = new Size(155, 22);
             menuFileNew.Text = "New";
             menuFileNew.Click += menuFileNew_Click;
             // 
@@ -90,7 +91,7 @@
             // 
             menuFileOpen.Name = "menuFileOpen";
             menuFileOpen.ShortcutKeys = Keys.Control | Keys.O;
-            menuFileOpen.Size = new Size(180, 22);
+            menuFileOpen.Size = new Size(155, 22);
             menuFileOpen.Text = "Open...";
             menuFileOpen.Click += menuFileOpen_Click;
             // 
@@ -98,52 +99,52 @@
             // 
             menuFileSave.Name = "menuFileSave";
             menuFileSave.ShortcutKeys = Keys.Control | Keys.S;
-            menuFileSave.Size = new Size(180, 22);
+            menuFileSave.Size = new Size(155, 22);
             menuFileSave.Text = "Save";
             menuFileSave.Click += menuFileSave_Click;
             // 
             // menuFileSaveAs
             // 
             menuFileSaveAs.Name = "menuFileSaveAs";
-            menuFileSaveAs.Size = new Size(180, 22);
+            menuFileSaveAs.Size = new Size(155, 22);
             menuFileSaveAs.Text = "Save As...";
             menuFileSaveAs.Click += menuFileSaveAs_Click;
             // 
             // xdToolStripMenuItem
             // 
             xdToolStripMenuItem.Name = "xdToolStripMenuItem";
-            xdToolStripMenuItem.Size = new Size(177, 6);
+            xdToolStripMenuItem.Size = new Size(152, 6);
             // 
             // menuFileExport
             // 
             menuFileExport.DropDownItems.AddRange(new ToolStripItem[] { menuFilePNG, menuFileKod });
             menuFileExport.Name = "menuFileExport";
-            menuFileExport.Size = new Size(180, 22);
+            menuFileExport.Size = new Size(155, 22);
             menuFileExport.Text = "Export";
             // 
             // menuFilePNG
             // 
             menuFilePNG.Name = "menuFilePNG";
-            menuFilePNG.Size = new Size(180, 22);
+            menuFilePNG.Size = new Size(121, 22);
             menuFilePNG.Text = "PNG...";
             menuFilePNG.Click += menuFilePNG_Click;
             // 
             // menuFileKod
             // 
             menuFileKod.Name = "menuFileKod";
-            menuFileKod.Size = new Size(180, 22);
+            menuFileKod.Size = new Size(121, 22);
             menuFileKod.Text = "C# kód...";
             menuFileKod.Click += menuFileKod_Click;
             // 
             // hiToolStripMenuItem
             // 
             hiToolStripMenuItem.Name = "hiToolStripMenuItem";
-            hiToolStripMenuItem.Size = new Size(177, 6);
+            hiToolStripMenuItem.Size = new Size(152, 6);
             // 
             // menuFileExit
             // 
             menuFileExit.Name = "menuFileExit";
-            menuFileExit.Size = new Size(180, 22);
+            menuFileExit.Size = new Size(155, 22);
             menuFileExit.Text = "Exit";
             menuFileExit.Click += menuFileExit_Click;
             // 
