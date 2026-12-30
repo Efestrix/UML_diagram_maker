@@ -28,6 +28,13 @@ namespace UML_diagram_maker
 
         private void pictureBox_MouseDown(object sender, MouseEventArgs e)
         {
+            if (e.Button == MouseButtons.Right)
+            {
+                _canvas.RemovePoint(e.X, e.Y);
+                pictureBox.Refresh();
+                return;
+            }
+
             _canvas.Select(e.X, e.Y);
             pictureBox.Refresh();
         }
@@ -195,6 +202,9 @@ namespace UML_diagram_maker
 
         private void pictureBox_MouseDoubleClick(object sender, MouseEventArgs e)
         {
+            if (e.Button != MouseButtons.Left) 
+                return;
+
             _canvas.AddPoint(e.X, e.Y);
             pictureBox.Refresh();
         }

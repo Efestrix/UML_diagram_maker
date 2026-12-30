@@ -221,6 +221,23 @@ namespace UML_diagram_maker
             }
         }
 
+        public void RemovePoint(int x, int y)
+        {
+            foreach (Relation r in _diagram.Relations)
+            {
+                List<Point> points = r.Points;
+
+                for (int i = 0; i < points.Count; i++)
+                {
+                    if (IsNear(points[i], x, y))
+                    {
+                        points.RemoveAt(i);
+                        return;
+                    }
+                }
+            }
+        }
+
         private static bool IsNear(Point p, int x, int y)
         {
             return Math.Abs(p.X - x) <= 6 && Math.Abs(p.Y - y) <= 6;
